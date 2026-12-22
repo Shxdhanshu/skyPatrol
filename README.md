@@ -2,6 +2,8 @@
 
 **A coverage-aware drone security analyst** built for fixed sites with one drone and one battery.
 
+**[Live Demo → https://skypatrol-rho.vercel.app](https://skypatrol-rho.vercel.app)** · [Results](#core-results) · [Architecture](#architecture) · [Quick Start](#quick-start) · [API](#api-reference)
+
 SkyPatrol solves two problems static cameras cannot:
 
 1. **Verifies before it alarms.** Unclear or high-altitude night sightings trigger a low-altitude or thermal follow-up pass before raising an alert.
@@ -9,6 +11,7 @@ SkyPatrol solves two problems static cameras cannot:
 
 Every extra close-up look spends battery and time that another zone goes unwatched. SkyPatrol scores patrol stops, follow-up checks, and check-backs on one scale and measures that trade-off across 200 unseen simulated nights.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://skypatrol-rho.vercel.app)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5%20Search-003B57?logo=sqlite&logoColor=white)
