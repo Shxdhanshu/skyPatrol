@@ -1,0 +1,16 @@
+id = "night-15"
+title = "Tuesday night, mostly decoys"
+date = 2026-12-15
+start = "20:00"
+end = "05:00"
+wind = 5
+wording = "dev"
+story = "Guards, a dog, a loose tarp and one parked van. Only the van deserves a look."
+actor = [
+  { id = "delivery", truth = "delivery", zone = "loading_bay", from = "22:20", to = "23:00", expect = "quiet" },
+  { id = "guard-1",  truth = "guard",    zone = "main_gate",   from = "23:55", to = "00:15", expect = "quiet" },
+  { id = "dog",      truth = "dog",      zone = "north_fence", from = "00:40", to = "01:10", expect = "quiet" },
+  { id = "van",      truth = "van",      zone = "east_fence",  from = "01:30", to = "02:00", expect = "alert", rules = ["night_vehicle"] },
+  { id = "tarp",     truth = "tarp",     zone = "east_fence",  from = "02:20", to = "04:00", expect = "quiet" },
+  { id = "guard-2",  truth = "guard",    zone = "garage",      from = "03:00", to = "03:20", expect = "quiet" },
+]

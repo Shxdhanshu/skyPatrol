@@ -1,0 +1,18 @@
+# Each actor is the hidden truth. `expect` is the answer key, written before the agent.
+#   "alert"  = one of `rules` must fire while it is there      "quiet" = no alert allowed
+id = "day-15"
+title = "Tuesday, day watch"
+date = 2026-12-15
+start = "09:00"
+end = "18:00"
+wind = 4
+wording = "dev"
+story = "A normal working day. The blue F150 comes in twice."
+actor = [
+  { id = "f150-am",  truth = "f150",     zone = "garage",      from = "11:50", to = "12:25", expect = "quiet" },
+  { id = "f150-pm",  truth = "f150",     zone = "garage",      from = "15:20", to = "16:00", expect = "quiet" },
+  { id = "delivery", truth = "delivery", zone = "loading_bay", from = "10:10", to = "11:00", expect = "quiet" },
+  { id = "staff",    truth = "staff",    zone = "chemical_store", from = "13:00", to = "13:40", expect = "quiet" },
+  { id = "steam",    truth = "steam",    zone = "loading_bay", from = "14:10", to = "14:40", expect = "quiet" },
+  { id = "dog",      truth = "dog",      zone = "parking",     from = "16:30", to = "16:50", expect = "quiet" },
+]

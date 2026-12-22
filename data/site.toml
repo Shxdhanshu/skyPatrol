@@ -1,0 +1,49 @@
+# The fixed property. Zones are circles in metres from the dock (x = east, y = north).
+# risk = how much one unwatched minute there matters (chosen by hand, see docs/DECISIONS.md).
+name = "Rourkela Fabrication Yard"
+lat = 22.2530
+lon = 84.9010
+
+[zones.main_gate]
+label = "Main gate"
+x = -20
+y = -150
+r = 38
+risk = 1.2
+[zones.garage]
+label = "Garage"
+x = -130
+y = -70
+r = 36
+risk = 0.9
+[zones.parking]
+label = "Parking"
+x = 90
+y = -120
+r = 40
+risk = 0.5
+[zones.loading_bay]
+label = "Loading bay"
+x = 150
+y = -10
+r = 36
+risk = 0.8
+[zones.east_fence]
+label = "East fence"
+x = 185
+y = 95
+r = 38
+risk = 1.0
+[zones.north_fence]
+label = "North fence"
+x = 30
+y = 150
+r = 40
+risk = 1.0
+[zones.chemical_store]
+label = "Chemical store"
+x = -120
+y = 80
+r = 34
+risk = 1.4
+restricted = true

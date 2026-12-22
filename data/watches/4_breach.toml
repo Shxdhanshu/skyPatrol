@@ -1,0 +1,17 @@
+id = "night-17"
+title = "Thursday night, the break-in"
+date = 2026-12-17
+start = "20:00"
+end = "05:00"
+wind = 6
+wording = "dev"
+story = "Third visit from the van, then the fence is cut and a lock is forced."
+actor = [
+  { id = "guard-1", truth = "guard",      zone = "garage",      from = "21:30", to = "21:50", expect = "quiet" },
+  { id = "tarp",    truth = "tarp",       zone = "north_fence", from = "22:00", to = "23:30", expect = "quiet" },
+  { id = "van",     truth = "van",        zone = "east_fence",  from = "00:30", to = "02:10", expect = "alert", rules = ["night_vehicle", "vehicle_returns"] },
+  { id = "cutter",  truth = "cutter",     zone = "east_fence",  from = "01:05", to = "01:22", expect = "alert", rules = ["breach"] },
+  { id = "locks",   truth = "lockpicker", zone = "chemical_store", from = "01:30", to = "01:58", expect = "alert", rules = ["breach", "restricted_person"] },
+  { id = "guard-2", truth = "guard",      zone = "main_gate",   from = "02:40", to = "03:00", expect = "quiet" },
+  { id = "down",    truth = "person_down", zone = "loading_bay", from = "03:30", to = "04:10", expect = "alert", rules = ["person_down"] },
+]

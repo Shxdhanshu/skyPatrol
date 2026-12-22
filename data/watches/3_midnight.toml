@@ -1,0 +1,16 @@
+id = "night-16"
+title = "Wednesday night, someone at the gate"
+date = 2026-12-16
+start = "20:00"
+end = "05:00"
+wind = 7
+wording = "dev"
+story = "A man hangs around the main gate at midnight. The silver van is back."
+actor = [
+  { id = "guard-1",  truth = "guard",   zone = "chemical_store", from = "22:10", to = "22:30", expect = "quiet" },
+  { id = "prowler",  truth = "prowler", zone = "main_gate",   from = "23:52", to = "00:24", expect = "alert", rules = ["loitering_seen", "loitering_time"] },
+  { id = "van",      truth = "van",     zone = "east_fence",  from = "00:20", to = "00:55", expect = "alert", rules = ["night_vehicle", "vehicle_returns"] },
+  { id = "steam",    truth = "steam",   zone = "loading_bay", from = "01:20", to = "02:10", expect = "quiet" },
+  { id = "staff",    truth = "staff",   zone = "parking",     from = "02:30", to = "02:50", expect = "quiet" },
+  { id = "gate",     truth = "gate_open", zone = "main_gate", from = "03:20", to = "04:20", expect = "alert", rules = ["gate_open"] },
+]

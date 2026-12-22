@@ -1,0 +1,18 @@
+id = "night-18"
+title = "Friday night, unseen wording"
+date = 2026-12-18
+start = "20:00"
+end = "05:00"
+wind = 9
+wording = "heldout"
+story = "New events, described in words the reader was never tuned on."
+actor = [
+  { id = "delivery", truth = "delivery",   zone = "loading_bay", from = "21:40", to = "22:20", expect = "quiet" },
+  { id = "dog",      truth = "dog",        zone = "garage",      from = "22:50", to = "23:15", expect = "quiet" },
+  { id = "climber",  truth = "climber",    zone = "north_fence", from = "23:40", to = "23:54", expect = "alert", rules = ["breach"] },
+  { id = "prowler",  truth = "prowler",    zone = "parking",     from = "00:30", to = "01:00", expect = "alert", rules = ["loitering_seen", "loitering_time"] },
+  { id = "guard",    truth = "guard",      zone = "main_gate",   from = "01:15", to = "01:35", expect = "quiet" },
+  { id = "fire",     truth = "fire",       zone = "chemical_store", from = "02:10", to = "02:50", expect = "alert", rules = ["fire"] },
+  { id = "steam",    truth = "steam",      zone = "loading_bay", from = "03:00", to = "03:40", expect = "quiet" },
+  { id = "locks",    truth = "lockpicker", zone = "garage",      from = "03:50", to = "04:15", expect = "alert", rules = ["breach"] },
+]
