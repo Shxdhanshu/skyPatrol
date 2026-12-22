@@ -45,9 +45,9 @@ function drawMap(s) {
     const hot = run.alerts.filter(a => a.zone === id && a.t <= s.t && s.t - a.t < 1800 && !(a.withdrawn && s.t > a.t + 900)).at(-1);
     const pulse = hot ? `<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="50" fill="none" stroke="#fb7185" class="pulse"/>` : '';
     const stroke = hot ? '#fb7185' : fresh ? '#22d3ee' : 'rgba(148,163,184,.38)';
-    return `<g>${pulse}<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="47" fill="${shade(m)}" stroke="${stroke}" stroke-width="${hot ? 3.5 : fresh ? 2 : 1.1}"/>
-      <text x="${X(z.x)}" y="${Y(z.y)-2}" text-anchor="middle" font-size="13.5" fill="#f8fafc">${z.label}</text>
-      <text x="${X(z.x)}" y="${Y(z.y)+16}" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono,monospace" fill="${hot ? '#fecdd3' : fresh ? '#a5f3fc' : '#94a3b8'}">${m < 1 ? 'LIVE' : Math.round(m) + 'm gap'}</text></g>`;
+    return `<g>${pulse}<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="51" fill="${shade(m)}" stroke="${stroke}" stroke-width="${hot ? 3.5 : fresh ? 2 : 1.1}"/>
+      <text x="${X(z.x)}" y="${Y(z.y)-2}" text-anchor="middle" font-size="${z.label.length > 12 ? 11.5 : 13}" fill="#f8fafc">${z.label}</text>
+      <text x="${X(z.x)}" y="${Y(z.y)+16}" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" fill="${hot ? '#fecdd3' : fresh ? '#a5f3fc' : '#94a3b8'}">${m < 1 ? 'LIVE' : Math.round(m) + 'm gap'}</text></g>`;
   }).join('');
   const r = s.view === 'low' ? 14 : s.view === 'thermal' ? 20 : 26;
   $('#map').innerHTML = `<svg viewBox="0 0 520 415" role="img" aria-label="Tactical site radar, drone at ${esc(label(s.zone))}">

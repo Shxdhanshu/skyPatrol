@@ -163,6 +163,7 @@ label{color:var(--mute);font-size:12.5px;display:inline-flex;gap:6px;align-items
 .bar-mini{height:6px;background:rgba(148,163,184,.16);border-radius:999px;overflow:hidden;margin-top:5px}
 .bar-mini i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s ease;box-shadow:0 0 10px currentColor}
 .kpi-ring{flex-direction:row;align-items:center;gap:12px}
+.kpi-ring>div:last-child{display:flex;flex-direction:column;gap:2px}
 .ring-wrap{width:46px;height:46px;flex:0 0 46px}
 .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring-wrap .track{fill:none;stroke:rgba(148,163,184,.18);stroke-width:5}
