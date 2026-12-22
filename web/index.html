@@ -2,203 +2,236 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkyPatrol — Autonomous Aerial Security Console</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23080d16'/><circle cx='16' cy='16' r='11' fill='none' stroke='%2322d3ee' stroke-width='1.5' stroke-opacity='.5'/><path d='M9 9L23 23M23 9L9 23' stroke='%23fbbf24' stroke-width='2.6' stroke-linecap='round'/><circle cx='16' cy='16' r='3.5' fill='%2322d3ee'/></svg>">
+<title>SkyPatrol — Autonomous Dock Operations Console</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2311161d'/><path d='M9 9L23 23M23 9L9 23' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/><circle cx='16' cy='16' r='4' fill='%231d4ed8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg-grid" aria-hidden="true"></div>
-
-<header>
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <span class="ring"></span>
-    </div>
-    <div>
-      <div class="brand-title"><strong>SkyPatrol</strong><span class="ver">GCS · v2</span></div>
-      <span class="tagline">Coverage-aware aerial analyst — verifies before alerting, maps what went unseen.</span>
-    </div>
-  </div>
-  <div class="header-right">
-    <div class="status-row">
-      <span id="llm-pill" class="pill off" title="Language model status"><span class="dot"></span>Checking AI…</span>
-    </div>
-    <nav id="tabs" aria-label="Primary">
-      <button data-tab="watch" aria-current="page">Mission View</button>
-      <button data-tab="incidents">Incidents <b id="n-inc"></b></button>
-      <button data-tab="ask">Ask &amp; Search</button>
-      <button data-tab="results">Benchmarks</button>
-      <button data-tab="how">System</button>
-    </nav>
-  </div>
-</header>
-
-<main>
-<div class="bar" id="bar">
-  <div class="controls">
-    <label class="select-wrap"><span>Mission</span><select id="pick"></select></label>
-    <div class="transport">
-      <button id="prev" title="Previous step (←)" aria-label="Previous step">‹</button>
-      <button id="play" class="main" title="Play / Pause (Space)">Play</button>
-      <button id="step" title="Next step (→)" aria-label="Next step">›</button>
-    </div>
-    <button id="next" class="btn-amber" title="Jump to next alert or unclear sighting (N)">Next Event</button>
-    <label class="select-wrap"><span>Speed</span><select id="speed"><option value="900">0.5×</option><option value="320" selected>1×</option><option value="70">4×</option></select></label>
-  </div>
-  <div class="clock-box">
-    <span class="clock-lbl">MISSION TIME</span>
-    <output id="clock">--:--</output>
-  </div>
-  <p id="summary"></p>
-</div>
-
-<section class="kpis" id="kpis" aria-label="Watch telemetry summary">
-  <div class="kpi">
-    <span class="kpi-l">Battery Reserve</span>
-    <strong id="kpi-bat">--%</strong>
-    <div class="bar-mini"><i id="kpi-bat-fill"></i></div>
-  </div>
-  <div class="kpi">
-    <span class="kpi-l">Surface Wind</span>
-    <strong id="kpi-wind">-- m/s</strong>
-    <span class="kpi-s" id="kpi-wind-note">Flight envelope</span>
-  </div>
-  <div class="kpi kpi-ring">
-    <div class="ring-wrap" aria-hidden="true">
-      <svg viewBox="0 0 48 48">
-        <circle cx="24" cy="24" r="19" class="track"/>
-        <circle cx="24" cy="24" r="19" class="prog" id="kpi-cov-ring" stroke-dasharray="119.4" stroke-dashoffset="119.4"/>
-      </svg>
-    </div>
-    <div>
-      <span class="kpi-l">Site Covered</span>
-      <strong id="kpi-cov">--%</strong>
-      <span class="kpi-s" id="kpi-cov-note">watched window</span>
-    </div>
-  </div>
-  <div class="kpi">
-    <span class="kpi-l">Max Blind Gap</span>
-    <strong id="kpi-gap">-- min</strong>
-    <span class="kpi-s" id="kpi-gap-zone">—</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-l">Active Alerts</span>
-    <strong id="kpi-alerts" class="kpi-alert-num">0</strong>
-    <span class="kpi-s" id="kpi-open-q">0 open checks</span>
-  </div>
-</section>
-
-<p id="error" role="alert" hidden></p>
-
-<section id="tab-watch">
-  <div class="stage">
-    <div class="left card radar-card">
-      <div class="card-head">
-        <div>
-          <h2>Tactical Radar Map</h2>
-          <span class="hint">Zones darken with unseen time · rings show patrol radius</span>
-        </div>
-        <span class="mono-chip">SECTOR · 400M</span>
-      </div>
-      <div id="map"></div>
-      <div class="key">
-        <span>Seen now</span><i></i><span>30m+ blind</span>
-        <span class="legend-item"><span class="dot-key"></span>Alert lock</span>
-        <span class="legend-item"><span class="trail-key"></span>Flight path</span>
-      </div>
-    </div>
-
-    <div class="now">
-      <div id="camera" class="card-cam"></div>
-      <div id="approve"></div>
-      <div id="why" class="card"></div>
-      <div class="card log-card">
-        <div class="card-head">
-          <h2>Mission Event Stream</h2>
-          <span class="hint mono-hint">SPACE · ← → · N</span>
-        </div>
-        <ol id="log"></ol>
-      </div>
-    </div>
-  </div>
-
-  <div class="card ribbon-card">
-    <div class="card-head">
+<div class="shell">
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
       <div>
-        <h2>Coverage vs. Blind-Spot Timeline</h2>
-        <p class="note">Cyan bands show observed moments. Dark spans are unmonitored gaps. Scrub the slider or click anywhere on the timeline.</p>
+        <strong>SkyPatrol</strong>
+        <span>Autonomous Dock Ops</span>
       </div>
-      <span class="mono-chip">LIVE SCRUBBER</span>
     </div>
-    <input type="range" id="scrubber" min="0" max="100" value="0" aria-label="Timeline scrubber">
-    <div id="ribbon"></div>
-  </div>
 
-  <div class="try">
-    <form id="f-sight" class="card">
-      <div class="card-head"><h2>Inject Sighting / Alarm</h2><span class="mono-chip amber">TEST</span></div>
-      <p class="note">Supply the noisy first frame and hidden ground truth — the drone must confirm on its own before escalating.</p>
-      <div class="row-2">
-        <label>Zone <select name="zone"></select></label>
-        <label>Ground truth <select name="truth">
-          <option value="cutter">Fence cutter</option><option value="guard">On-duty guard</option><option value="dog">Stray dog</option>
-          <option value="tarp">Loose tarp</option><option value="fire">Fire / smoke</option><option value="steam">Vent steam</option>
-          <option value="prowler">Person loitering</option><option value="lockpicker">Lock forcing</option><option value="person_down">Collapsed worker</option>
-          <option value="">Exact text as typed</option></select></label>
-      </div>
-      <label class="wide">Initial frame description <input name="text" maxlength="300" value="blurry shape near the wire" required></label>
-      <div class="form-actions">
-        <button class="main">Raise Alarm</button>
-        <label class="file btn-ghost">Analyze Photo <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden></label>
-      </div>
-    </form>
+    <div class="nav-group-label">Control Deck</div>
+    <nav id="tabs" aria-label="Primary">
+      <button data-tab="watch" aria-current="page">
+        <span class="nav-ico" aria-hidden="true">◎</span><span>Operations</span>
+      </button>
+      <button data-tab="incidents">
+        <span class="nav-ico" aria-hidden="true">△</span><span>Incidents</span><b id="n-inc"></b>
+      </button>
+      <button data-tab="ask">
+        <span class="nav-ico" aria-hidden="true">≡</span><span>AI Briefing</span>
+      </button>
+      <button data-tab="results">
+        <span class="nav-ico" aria-hidden="true">▤</span><span>Benchmarks</span>
+      </button>
+      <button data-tab="how">
+        <span class="nav-ico" aria-hidden="true">⚙</span><span>System &amp; Rules</span>
+      </button>
+    </nav>
 
-    <form id="f-cmd" class="card">
-      <div class="card-head"><h2>Manual Tasking</h2><span class="mono-chip cyan">CMD</span></div>
-      <p class="note">Takes immediate priority unless blocked by battery reserve or wind safety envelopes.</p>
-      <label class="wide">Destination <select name="zone"></select></label>
-      <label class="wide">Sensor mode <select name="view"><option value="low">Low &amp; close (25 m)</option><option value="thermal">Thermal IR (50 m)</option><option value="patrol">Patrol height (60 m)</option></select></label>
-      <button class="main">Dispatch Drone</button>
-    </form>
-
-    <form id="f-flags" class="card">
-      <div class="card-head"><h2>Policy Switches</h2><span class="mono-chip">ABLATE</span></div>
-      <p class="note">Toggle either core strategy to compare outcomes on the exact same mission.</p>
-      <label class="check"><input type="checkbox" name="second_look" checked> Confirm unclear night views up close</label>
-      <label class="check"><input type="checkbox" name="gap_aware" checked> Short flights &amp; blind-spot check-backs</label>
-      <button type="button" id="reset" class="btn-ghost">Reset Mission</button>
-    </form>
-  </div>
-</section>
-
-<section id="tab-incidents" hidden><div id="incidents"></div></section>
-
-<section id="tab-ask" hidden>
-  <div class="two">
-    <div class="card">
-      <div class="card-head"><h2>Grounded Mission Q&amp;A</h2><span class="mono-chip cyan">TOOLS</span></div>
-      <p class="note">Queries structured SQLite tables, visit counts, coverage gaps, and rule advice. Every frame ID and clock time is verified.</p>
-      <form id="f-ask"><input name="q" maxlength="300" placeholder="How many times did the blue Ford F150 come?" aria-label="Question" required><button class="main">Ask</button></form>
-      <div id="chips"></div>
-      <div id="answers"></div>
+    <div class="side-status">
+      <div class="side-status-h">Live Stack</div>
+      <div class="kv"><span>AI Router</span><span id="llm-pill" class="badge off">Checking…</span></div>
+      <div class="kv"><span>Index</span><span id="side-fts" class="badge off">SQLite</span></div>
+      <div class="kv"><span>Safety Floor</span><span class="badge lock">Enforced</span></div>
+      <div class="side-foot">Verify before alerting.<br>Track every blind gap.</div>
     </div>
-    <div class="card">
-      <div class="card-head">
-        <h2>Frame Explorer</h2>
-        <span id="fts-badge" class="pill off">SQLite</span>
-      </div>
-      <form id="f-find"><input name="q" placeholder="Filter: fence, van, 01:1, thermal" aria-label="Filter frames"><select name="zone" aria-label="Zone filter"><option value="">All zones</option></select></form>
-      <p class="note" id="n-frames"></p>
-      <div class="scroll"><table id="frames"></table></div>
-    </div>
-  </div>
-</section>
+  </aside>
 
-<section id="tab-results" hidden><div id="results"></div></section>
-<section id="tab-how" hidden><div id="how"></div></section>
-</main>
+  <div class="workspace">
+    <header class="topbar" id="bar">
+      <div class="top-left">
+        <label class="select-wrap">
+          <span>Mission</span>
+          <select id="pick"></select>
+        </label>
+        <div class="transport">
+          <button id="prev" title="Previous step (←)" aria-label="Previous step">‹</button>
+          <button id="play" class="btn-primary" title="Play / Pause (Space)">Play</button>
+          <button id="step" title="Next step (→)" aria-label="Next step">›</button>
+          <button id="next" class="btn-alert" title="Jump to next alert or unclear sighting (N)">Next Alert</button>
+        </div>
+        <label class="select-wrap">
+          <span>Rate</span>
+          <select id="speed"><option value="900">0.5×</option><option value="320" selected>1×</option><option value="70">4×</option></select>
+        </label>
+      </div>
+      <div class="top-right">
+        <span id="flight-state" class="state-chip">AIRBORNE</span>
+        <div class="clock-strip">
+          <span class="clock-k">UTC-SIM</span>
+          <output id="clock">--:--</output>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="briefing-bar" class="briefing-bar">
+        <span class="briefing-tag">MISSION BRIEF</span>
+        <p id="summary">Loading patrol data…</p>
+      </div>
+
+      <section class="kpis" id="kpis" aria-label="Telemetry overview">
+        <div class="kpi rule-cobalt">
+          <div class="kpi-top"><span class="kpi-l">Battery Reserve</span><span class="kpi-u" id="kpi-bat-note">50% takeoff</span></div>
+          <strong id="kpi-bat">--%</strong>
+          <div class="bar-mini"><i id="kpi-bat-fill"></i></div>
+        </div>
+        <div class="kpi rule-slate">
+          <div class="kpi-top"><span class="kpi-l">Surface Wind</span><span class="kpi-u">max 15 m/s</span></div>
+          <strong id="kpi-wind">-- m/s</strong>
+          <span class="kpi-s" id="kpi-wind-note">Flight envelope</span>
+        </div>
+        <div class="kpi kpi-ring rule-teal">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="19" class="track"/>
+              <circle cx="24" cy="24" r="19" class="prog" id="kpi-cov-ring" stroke-dasharray="119.4" stroke-dashoffset="119.4"/>
+            </svg>
+          </div>
+          <div class="kpi-stack">
+            <span class="kpi-l">Site Covered</span>
+            <strong id="kpi-cov">--%</strong>
+            <span class="kpi-s" id="kpi-cov-note">watched window</span>
+          </div>
+        </div>
+        <div class="kpi rule-amber">
+          <div class="kpi-top"><span class="kpi-l">Max Blind Gap</span><span class="kpi-u">worst zone</span></div>
+          <strong id="kpi-gap">-- min</strong>
+          <span class="kpi-s" id="kpi-gap-zone">—</span>
+        </div>
+        <div class="kpi rule-red">
+          <div class="kpi-top"><span class="kpi-l">Active Alerts</span><span class="kpi-u">verified</span></div>
+          <strong id="kpi-alerts">0</strong>
+          <span class="kpi-s" id="kpi-open-q">0 open checks</span>
+        </div>
+      </section>
+
+      <p id="error" role="alert" hidden></p>
+
+      <section id="tab-watch">
+        <div class="ops-grid">
+          <div class="panel map-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Site Coverage Blueprint</h2>
+                <span class="sub">Outer arc shows unseen-time buildup per zone bay. Click any bay to inspect.</span>
+              </div>
+              <span class="mono-tag">GRID · 400M × 400M</span>
+            </div>
+            <div id="map"></div>
+            <div class="map-legend">
+              <span><i class="sw sw-fresh"></i>Recently verified</span>
+              <span><i class="sw sw-mid"></i>10–20m unseen</span>
+              <span><i class="sw sw-blind"></i>25m+ blind spot</span>
+              <span><i class="sw-line"></i>Flight vector</span>
+              <span><i class="sw-alert"></i>Active alert</span>
+            </div>
+          </div>
+
+          <div class="ops-right">
+            <div id="camera" class="panel cam-panel"></div>
+            <div id="approve"></div>
+            <div id="why" class="panel"></div>
+            <div class="panel log-panel">
+              <div class="panel-head">
+                <h2>Telemetry &amp; Event Log</h2>
+                <span class="mono-tag">KEYS: SPACE · ← → · N</span>
+              </div>
+              <ol id="log"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel timeline-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Coverage Gantt — Observed vs. Unmonitored</h2>
+              <p class="sub">Cobalt bands indicate active sensor coverage. Light gaps are unmonitored intervals. Drag or click to scrub.</p>
+            </div>
+            <span class="mono-tag" id="scrub-lbl">FRAME 0</span>
+          </div>
+          <input type="range" id="scrubber" min="0" max="100" value="0" aria-label="Timeline scrubber">
+          <div id="ribbon"></div>
+        </div>
+
+        <div class="action-grid">
+          <form id="f-sight" class="panel">
+            <div class="panel-head"><h2>Inject Sighting / Alarm</h2><span class="tag-pill amber">SIMULATE</span></div>
+            <p class="sub">Enter the noisy initial frame and hidden ground truth — SkyPatrol must verify before escalating.</p>
+            <div class="row-2">
+              <label>Zone <select name="zone"></select></label>
+              <label>Ground truth <select name="truth">
+                <option value="cutter">Fence cutter</option><option value="guard">On-duty guard</option><option value="dog">Stray dog</option>
+                <option value="tarp">Loose tarp</option><option value="fire">Fire / smoke</option><option value="steam">Vent steam</option>
+                <option value="prowler">Person loitering</option><option value="lockpicker">Lock forcing</option><option value="person_down">Collapsed worker</option>
+                <option value="">Exact text as typed</option></select></label>
+            </div>
+            <label class="wide">First-pass caption <input name="text" maxlength="300" value="blurry shape near the wire" required></label>
+            <div class="form-actions">
+              <button class="btn-primary">Raise Alarm</button>
+              <label class="btn-secondary file-btn">Analyze Photo <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden></label>
+            </div>
+          </form>
+
+          <form id="f-cmd" class="panel">
+            <div class="panel-head"><h2>Manual Drone Tasking</h2><span class="tag-pill cobalt">COMMAND</span></div>
+            <p class="sub">Overrides patrol order unless blocked by battery reserve or wind safety limits.</p>
+            <label class="wide">Destination <select name="zone"></select></label>
+            <label class="wide">Sensor mode <select name="view"><option value="low">Low &amp; close (25 m)</option><option value="thermal">Thermal IR (50 m)</option><option value="patrol">Patrol height (60 m)</option></select></label>
+            <button class="btn-primary">Dispatch Drone</button>
+          </form>
+
+          <form id="f-flags" class="panel">
+            <div class="panel-head"><h2>Strategy Switches</h2><span class="tag-pill">ABLATION</span></div>
+            <p class="sub">Disable either capability to observe the exact impact on recall, false alarms, and blind gaps.</p>
+            <label class="check"><input type="checkbox" name="second_look" checked> Confirm unclear night views up close</label>
+            <label class="check"><input type="checkbox" name="gap_aware" checked> Short flights &amp; blind-spot check-backs</label>
+            <button type="button" id="reset" class="btn-secondary">Reset Mission</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tab-incidents" hidden><div id="incidents"></div></section>
+
+      <section id="tab-ask" hidden>
+        <div class="page-head">
+          <h1>AI Mission Briefing &amp; Evidence Search</h1>
+          <p class="sub">Ask any natural-language question about sightings, visit counts, coverage blind spots, comparisons, wind/battery telemetry, or recommended actions. Answers are grounded in SQLite tool calls with verified frame citations.</p>
+        </div>
+        <div class="ask-grid">
+          <div class="panel">
+            <div class="panel-head"><h2>Ask SkyPatrol AI</h2><span id="ask-ai-chip" class="tag-pill teal">GEMINI → GROQ</span></div>
+            <form id="f-ask"><input name="q" maxlength="300" placeholder="Ask anything about patrols, visits, blind spots, battery, or alerts…" aria-label="Question" required><button class="btn-primary">Ask AI</button></form>
+            <div id="chips"></div>
+            <div id="answers"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Frame Evidence Explorer</h2>
+              <span id="fts-badge" class="badge off">SQLite</span>
+            </div>
+            <form id="f-find"><input name="q" placeholder="Filter: fence, van, 01:1, thermal" aria-label="Filter frames"><select name="zone" aria-label="Zone filter"><option value="">All zones</option></select></form>
+            <p class="sub" id="n-frames" style="margin-top:8px"></p>
+            <div class="scroll"><table id="frames"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-results" hidden><div id="results"></div></section>
+      <section id="tab-how" hidden><div id="how"></div></section>
+    </main>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

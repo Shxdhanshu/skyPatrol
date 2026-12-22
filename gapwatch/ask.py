@@ -17,7 +17,8 @@ SCHEMA = [dict(type="function", function=dict(name=n, description=d, parameters=
                                                        zone=dict(type="string", enum=list(LABELS))), []),
     ("coverage", "When the drone was and was not watching a zone.", dict(watch=dict(type="string"), zone=dict(type="string", enum=list(LABELS)),
                                                                       time_from=dict(type="string"), time_to=dict(type="string")), ["watch"]),
-    ("objects", "Everything seen in a watch, with counts.", dict(watch=dict(type="string")), []))]
+    ("objects", "Everything seen in a watch, with counts.", dict(watch=dict(type="string")), []),
+    ("telemetry", "Battery min/avg/max, altitude, thermal/low pass counts, and wind/battery safety limits.", dict(watch=dict(type="string")), []))]
 
 
 def _zone(q):
@@ -168,14 +169,19 @@ def ask_offline(q, tools, watches, current):
 
 
 def ask(question, index, watches, current, jobs=None):
-    tools = dict(find=index.find, visits=index.visits, alerts=index.alerts, coverage=index.coverage, objects=index.objects)
-    got, by = None, "offline"
+    tools = dict(find=index.find, visits=index.visits, alerts=index.alerts, coverage=index.coverage, objects=index.objects, telemetry=index.telemetry)
+    got, by, provider = None, "offline", None
     if jobs and jobs.client.ready():
+        before = len(jobs.client.log)
         got = jobs.answer(question, tools, SCHEMA, "; ".join(f"{k} = {v}" for k, v in watches.items()), current)
-        by = "llm" if got else "offline"
+        if got:
+            by = "llm"
+            ok_logs = [c for c in jobs.client.log[before:] if not c["error"]]
+            provider = ok_logs[-1]["provider"] if ok_logs else None
     got = got or ask_offline(question, tools, watches, current)
     frames = list(dict.fromkeys(re.findall(r"\b[DNR]\d+-\d+\b", got["answer"])))
-    return dict(answer=got["answer"], by=by, frames=frames, used=[dict(tool=u["tool"], args=u["args"], found=u["result"].get("total")) for u in got["used"]])
+    return dict(answer=got["answer"], by=by, provider=provider, frames=frames,
+                used=[dict(tool=u["tool"], args=u["args"], found=u["result"].get("total")) for u in got["used"]])
 
 
 def summary_facts(r):

@@ -187,3 +187,20 @@ class Index:
         sql = "select kind, label, colour, make, count(distinct frame) frames from sightings where kind != 'unclear'"
         rows = self._rows(sql + (" and watch = ?" if watch else "") + " group by kind, label, colour, make order by frames desc limit 25", [watch] if watch else [])
         return dict(total=len(rows), things=rows)
+
+    def telemetry(self, watch=None):
+        """Battery, altitude, look counts, and flight-envelope safety limits for a watch (or all watches)."""
+        from gapwatch import planner
+        sql = "select watch, count(*) looks, round(min(battery),1) min_battery, round(max(battery),1) max_battery, round(avg(battery),1) avg_battery, round(min(alt),0) min_alt, round(max(alt),0) max_alt, count(case when view='low' then 1 end) low_looks, count(case when view='thermal' then 1 end) thermal_looks from frames"
+        rows = self._rows(sql + (" where watch = ?" if watch else "") + " group by watch order by watch", [watch] if watch else [])
+        return dict(
+            total=len(rows),
+            watches=rows,
+            safety_limits=dict(
+                battery_reserve_pct=planner.RESERVE,
+                short_recharge_pct=planner.SHORT_CHARGE,
+                max_wind_ms=planner.MAX_WIND,
+                max_wind_low_flight_ms=planner.MAX_WIND_LOW,
+                cruise_speed_ms=planner.SPEED,
+            ),
+        )

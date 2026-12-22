@@ -49,7 +49,7 @@ class Jobs:
         return (got.get("content") or "").strip()[:300]
 
     # 3. answer a question -------------------------------------------------------------------
-    def answer(self, question, tools, schema, watches, current, max_rounds=4):
+    def answer(self, question, tools, schema, watches, current, max_rounds=5):
         """Let the model call our lookup tools, then check its answer against what they returned."""
         messages = [{"role": "system", "content": prompts.ANSWER.format(watches=watches, current=current)}, {"role": "user", "content": question}]
         used = []
