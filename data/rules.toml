@@ -1,0 +1,76 @@
+# Alert rules. Checked top to bottom on every confirmed sighting. No model decides anything here.
+# when      = conditions, all must hold
+# urgent    = fire even if the view was poor (waiting for a better look would cost more than a false alarm)
+# automatic = safe actions the agent takes alone    approval = actions a human must approve
+[[rule]]
+id = "breach"
+says = "Someone is getting through the perimeter"
+severity = "critical"
+urgent = true
+when = { kind = "person", activity = ["cutting", "climbing", "forcing"], not_role = ["guard", "staff"] }
+automatic = ["track", "record"]
+approval = ["sound_siren", "send_guard"]
+[[rule]]
+id = "tools"
+says = "Person carrying break-in tools at night"
+severity = "critical"
+when = { kind = "person", has_tools = true, night = true, not_role = ["guard", "staff"] }
+automatic = ["track", "record"]
+approval = ["send_guard"]
+[[rule]]
+id = "fire"
+says = "Smoke or fire"
+severity = "critical"
+urgent = true
+when = { kind = "fire" }
+automatic = ["track", "record"]
+approval = ["call_fire_service"]
+[[rule]]
+id = "person_down"
+says = "Person lying on the ground"
+severity = "critical"
+when = { kind = "person", activity = ["lying"] }
+automatic = ["track", "record"]
+approval = ["send_medic"]
+[[rule]]
+id = "restricted_person"
+says = "Unknown person in a restricted area"
+severity = "high"
+when = { kind = "person", restricted = true, not_role = ["guard", "staff"] }
+automatic = ["track", "record"]
+approval = ["send_guard"]
+[[rule]]
+id = "loitering_seen"
+says = "Person loitering at night"
+severity = "high"
+when = { kind = "person", activity = ["loitering"], night = true, not_role = ["guard", "staff"] }
+automatic = ["track", "record"]
+approval = ["speaker_warning", "send_guard"]
+[[rule]]
+id = "loitering_time"
+says = "Person stayed 5 minutes or more at night"
+severity = "high"
+when = { kind = "person", stayed_min = 5, night = true, not_role = ["guard", "staff"] }
+automatic = ["track", "record"]
+approval = ["speaker_warning", "send_guard"]
+[[rule]]
+id = "gate_open"
+says = "Gate or door left open at night"
+severity = "medium"
+when = { kind = "gate", night = true }
+automatic = ["record"]
+approval = ["send_guard"]
+[[rule]]
+id = "vehicle_returns"
+says = "Same vehicle seen here on an earlier night"
+severity = "high"
+when = { kind = "vehicle", night = true, earlier_nights = 1, not_role = ["courier"] }
+automatic = ["track", "record"]
+approval = ["send_guard"]
+[[rule]]
+id = "night_vehicle"
+says = "Unknown vehicle at night"
+severity = "medium"
+when = { kind = "vehicle", night = true, not_role = ["courier"] }
+automatic = ["record"]
+approval = []
