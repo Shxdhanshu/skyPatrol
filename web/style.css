@@ -170,3 +170,5 @@ table{border-collapse:collapse}
   main,header{padding-left:14px;padding-right:14px}
 }
 @media (prefers-reduced-motion:no-preference){#drone{transition:transform .24s ease-out}}
+
+.advice{border-left:4px solid #f59e0b;padding:6px 12px;margin:10px 0;background:#fff8e6;color:#1e293b}

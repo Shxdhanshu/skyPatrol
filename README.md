@@ -13,7 +13,7 @@ Every extra close-up look spends battery and time that another zone goes unwatch
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5%20Search-003B57?logo=sqlite&logoColor=white)
 ![Gemini + Groq](https://img.shields.io/badge/LLM-Gemini%20%E2%86%92%20Groq%20Fallback-f59e0b)
-![CI](https://img.shields.io/badge/tests-70%20passing-10b981)
+![CI](https://img.shields.io/badge/tests-86%20passing-10b981)
 
 ---
 
@@ -31,17 +31,17 @@ python scripts/build_results.py
 |---|---:|---:|---:|---:|
 | Fixed loop | 65.2% | 1.64 | 23.6 | 29.0 min |
 | + Second look | 81.4% | 0.03 | 0.72 | 30.0 min |
-| + Blind-spot handling | 67.7% | 1.72 | 25.9 | 14.4 min |
+| + Blind-spot handling | 67.7% | 1.69 | 25.9 | 14.4 min |
 | **Both (SkyPatrol)** | **89.8%** | **0.07** | **0.35** | **15.9 min** |
 
 ### Held-out wording (unseen phrasing, 200 nights)
 
 | Configuration | Sentences understood | Recall | False alarms / night | Handed to human / night | Max blind gap |
 |---|---:|---:|---:|---:|---:|
-| Offline parser only | `25 / 40` (0 unsafe) | 63.4% | 0.98 | 3.40 | 19.4 min |
-| **+ LLM fallback (Gemini → Groq)** | **`37 / 40` (0 unsafe)** | **79.5%** | 1.68 | **1.76** | **17.4 min** |
+| Offline parser only | `25 / 40` (0 unsafe) | 64.2% | 0.98 | 3.42 | 19.4 min |
+| **+ LLM fallback (Gemini → Groq)** | **`37 / 40` (0 unsafe)** | **79.5%** | 1.61 | **1.75** | **17.4 min** |
 
-Adding the LLM lifts held-out threat recall by **+16.1 points** and nearly halves unresolved escalations (`3.40 → 1.76/night`), with accepted readings cached in `data/llm_cache.json` so the live demo works without burning quota. *(The uptick in false alarms reflects a known trade-off: some harmless held-out phrasing was parsed into active objects without matching an exemption role like `guard`/`courier`.)*
+Adding the LLM lifts held-out threat recall by **+15.3 points** and nearly halves unresolved escalations (`3.42 → 1.75/night`), with accepted readings cached in `data/llm_cache.json` so the live demo works without burning quota. *(The uptick in false alarms reflects a known trade-off: some harmless held-out phrasing was parsed into active objects without matching an exemption role like `guard`/`courier`.)*
 
 ---
 
@@ -51,6 +51,7 @@ Adding the LLM lifts held-out threat recall by **+16.1 points** and nearly halve
 - **Evidence-checked LLM guardrails:** LLM outputs must pass Pydantic schema validation, exact substring quoting, and cannot erase a danger found offline. Q&A answers must cite real frame IDs and timestamps returned by SQLite tools.
 - **Deterministic alert rules (`data/rules.toml`):** Models only describe frames — fixed rules decide severity, incidents, and required human approvals.
 - **Operator verdicts with a hard safety floor:** Operators can confirm incidents or dismiss suppressible `medium`/`high` alerts as false alarms. Critical rules (`breach`, `tools`, `fire`, `person_down`) can never be silenced.
+- **Visit counting and recommendations:** "How many times did the F150 come?" returns visits with times, not frames. Every rule carries fixed advice, shown on each incident and used in answers; the LLM may only repeat it.
 - **SQLite exact index + FTS5 search:** Exact time/zone/coverage queries combined with `/api/search` FTS5 full-text lookup (automatic `LIKE` fallback if FTS5 is absent).
 - **Interactive tactical console (`web/`):**
   - Live KPI strip (battery, wind safety envelope, site coverage %, max blind gap, active alerts)
@@ -90,7 +91,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 cp .env.example .env   # optional: add GEMINI_API_KEY and/or GROQ_API_KEY
 uvicorn app:app --reload   # http://localhost:8000
-pytest -q                  # 70 tests, runs fully offline
+pytest -q                  # 86 tests, runs fully offline
 ```
 
 `.env` is automatically loaded by `gapwatch/llm/client.py` (zero extra dependencies) and ignored by `.gitignore`. **Never commit API keys.**

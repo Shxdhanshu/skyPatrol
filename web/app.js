@@ -160,6 +160,7 @@ function drawIncidents() {
         <div><h3>${esc(i.title)}</h3>
           <ul>${al.map(a => `<li><b>${esc(a.says)}</b> (rule <code>${esc(a.rule)}</code>). ${a.why.slice(1).map(w => esc(cap(w))).join('. ')}${a.why.length > 1 ? '.' : ''} ${a.withdrawn ? `<b>Withdrawn ${esc(a.withdrawn)}.</b>` : ''}<br>Evidence: ${a.frames.map(ref).join(' ')}</li>`).join('')}</ul>
           ${i.related.length ? `<p class="note">Within 60 min of ${i.related.map(r => esc(run.incidents.find(x => x.id === r).title)).join(' and ')}.</p>` : ''}
+          ${i.advice ? `<p class="advice"><b>Recommended:</b> ${i.withdrawn ? 'no action needed, the alert was withdrawn.' : i.verdict === 'false_alarm' ? 'no action needed, you marked this as a false alarm.' : esc(i.advice)}</p>` : ''}
           <div class="verdict-row">
             <span class="note">Operator verdict:</span>
             <button data-verdict="${i.id}" data-v="confirmed" class="${i.verdict === 'confirmed' ? 'main' : ''}">Confirm</button>
@@ -176,7 +177,7 @@ function drawIncidents() {
 }
 
 /* ---- ask and search ---- */
-const CHIPS = ['Was anyone at the garage at 00:20?', 'Show all truck events', 'Has the silver van been here on other nights?', 'What did you not see?', 'What objects were in the video?', 'Why was the critical alert raised?'];
+const CHIPS = ['Was anyone at the garage at 00:20?', 'Show all truck events', 'Has the silver van been here on other nights?', 'What did you not see?', 'What objects were in the video?', 'How many times did the blue Ford F150 come?', 'What should I do about the break-in?', 'Why was the critical alert raised?'];
 async function ask(q) {
   const box = document.createElement('div'); box.className = 'qa'; box.innerHTML = `<p class="q">${esc(q)}</p><p class="note">Querying records…</p>`; $('#answers').prepend(box);
   try {

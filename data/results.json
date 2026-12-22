@@ -2,7 +2,7 @@
  "nights": 200,
  "first_seed": 9000,
  "built": "2026-12-22",
- "python": "3.12.5",
+ "python": "3.13.18",
  "dev": {
   "Fixed loop": {
    "nights": 200,
@@ -10,7 +10,7 @@
    "caught": 395,
    "recall": 65.2,
    "false_per_night": 1.64,
-   "precision": 54.6,
+   "precision": 54.7,
    "asks_per_night": 23.59,
    "pointless_per_night": 19.91,
    "caught_or_asked": 85.5,
@@ -18,8 +18,8 @@
    "median_wait_min": 10.5,
    "longest_gap_min": 29,
    "unwatched_pct": 75.1,
-   "same_threats": 264,
-   "same_threats_wait": 15.2
+   "same_threats": 263,
+   "same_threats_wait": 15.4
   },
   "+ second look": {
    "nights": 200,
@@ -35,25 +35,25 @@
    "median_wait_min": 6.6,
    "longest_gap_min": 30.0,
    "unwatched_pct": 76.1,
-   "same_threats": 264,
-   "same_threats_wait": 10.8
+   "same_threats": 263,
+   "same_threats_wait": 10.9
   },
   "+ blind-spot handling": {
    "nights": 200,
    "threats": 606,
    "caught": 410,
    "recall": 67.7,
-   "false_per_night": 1.72,
-   "precision": 54.4,
-   "asks_per_night": 25.87,
-   "pointless_per_night": 21.17,
-   "caught_or_asked": 95.5,
+   "false_per_night": 1.69,
+   "precision": 54.8,
+   "asks_per_night": 25.88,
+   "pointless_per_night": 21.2,
+   "caught_or_asked": 96.0,
    "withdrawn_per_night": 0.0,
-   "median_wait_min": 11.8,
+   "median_wait_min": 11.4,
    "longest_gap_min": 14.4,
    "unwatched_pct": 75.1,
-   "same_threats": 264,
-   "same_threats_wait": 15.3
+   "same_threats": 263,
+   "same_threats_wait": 15.2
   },
   "Both (Gapwatch)": {
    "nights": 200,
@@ -69,7 +69,7 @@
    "median_wait_min": 8.4,
    "longest_gap_min": 15.9,
    "unwatched_pct": 76.4,
-   "same_threats": 264,
+   "same_threats": 263,
    "same_threats_wait": 10.3
   }
  },
@@ -79,8 +79,8 @@
    "threats": 606,
    "caught": 298,
    "recall": 49.2,
-   "false_per_night": 2.43,
-   "precision": 38.0,
+   "false_per_night": 2.42,
+   "precision": 38.1,
    "asks_per_night": 173.77,
    "pointless_per_night": 168.62,
    "caught_or_asked": 87.0,
@@ -88,16 +88,16 @@
    "median_wait_min": 11.2,
    "longest_gap_min": 29,
    "unwatched_pct": 75.1,
-   "same_threats": 165,
-   "same_threats_wait": 16.2
+   "same_threats": 164,
+   "same_threats_wait": 16.4
   },
   "+ second look": {
    "nights": 200,
    "threats": 606,
    "caught": 360,
    "recall": 59.4,
-   "false_per_night": 1.02,
-   "precision": 63.7,
+   "false_per_night": 1.03,
+   "precision": 63.6,
    "asks_per_night": 4.88,
    "pointless_per_night": 3.84,
    "caught_or_asked": 67.5,
@@ -105,42 +105,42 @@
    "median_wait_min": 10.9,
    "longest_gap_min": 32.9,
    "unwatched_pct": 80.1,
-   "same_threats": 165,
-   "same_threats_wait": 15.2
+   "same_threats": 164,
+   "same_threats_wait": 15.3
   },
   "+ blind-spot handling": {
    "nights": 200,
    "threats": 606,
-   "caught": 299,
-   "recall": 49.3,
-   "false_per_night": 2.36,
-   "precision": 38.8,
-   "asks_per_night": 177.66,
-   "pointless_per_night": 171.72,
+   "caught": 290,
+   "recall": 47.9,
+   "false_per_night": 2.27,
+   "precision": 38.9,
+   "asks_per_night": 178.4,
+   "pointless_per_night": 172.5,
    "caught_or_asked": 97.5,
    "withdrawn_per_night": 0.0,
-   "median_wait_min": 10.7,
+   "median_wait_min": 10.6,
    "longest_gap_min": 14.4,
    "unwatched_pct": 75.1,
-   "same_threats": 165,
-   "same_threats_wait": 13.9
+   "same_threats": 164,
+   "same_threats_wait": 13.8
   },
   "Both (Gapwatch)": {
    "nights": 200,
    "threats": 606,
-   "caught": 384,
-   "recall": 63.4,
+   "caught": 389,
+   "recall": 64.2,
    "false_per_night": 0.98,
-   "precision": 66.2,
-   "asks_per_night": 3.4,
+   "precision": 66.5,
+   "asks_per_night": 3.42,
    "pointless_per_night": 1.95,
-   "caught_or_asked": 75.6,
+   "caught_or_asked": 76.4,
    "withdrawn_per_night": 0.09,
-   "median_wait_min": 10.9,
+   "median_wait_min": 11.1,
    "longest_gap_min": 19.4,
    "unwatched_pct": 80.4,
-   "same_threats": 165,
-   "same_threats_wait": 14.9
+   "same_threats": 164,
+   "same_threats_wait": 15.1
   }
  },
  "reader": {
@@ -1364,8 +1364,8 @@
     "median_wait_min": 10.0,
     "longest_gap_min": 29,
     "unwatched_pct": 75.1,
-    "same_threats": 232,
-    "same_threats_wait": 14.3
+    "same_threats": 233,
+    "same_threats_wait": 14.4
    },
    "+ second look": {
     "nights": 200,
@@ -1375,47 +1375,47 @@
     "false_per_night": 1.61,
     "precision": 57.3,
     "asks_per_night": 2.85,
-    "pointless_per_night": 2.09,
+    "pointless_per_night": 2.08,
     "caught_or_asked": 75.7,
     "withdrawn_per_night": 0.07,
     "median_wait_min": 8.5,
     "longest_gap_min": 31.3,
     "unwatched_pct": 78.6,
-    "same_threats": 232,
+    "same_threats": 233,
     "same_threats_wait": 13.9
    },
    "+ blind-spot handling": {
     "nights": 200,
     "threats": 606,
-    "caught": 412,
-    "recall": 68.0,
-    "false_per_night": 2.31,
-    "precision": 47.1,
-    "asks_per_night": 112.52,
-    "pointless_per_night": 108.13,
+    "caught": 409,
+    "recall": 67.5,
+    "false_per_night": 2.25,
+    "precision": 47.6,
+    "asks_per_night": 113.02,
+    "pointless_per_night": 108.61,
     "caught_or_asked": 96.5,
     "withdrawn_per_night": 0.0,
-    "median_wait_min": 10.6,
-    "longest_gap_min": 14.4,
+    "median_wait_min": 10.5,
+    "longest_gap_min": 14.5,
     "unwatched_pct": 75.1,
-    "same_threats": 232,
-    "same_threats_wait": 13.0
+    "same_threats": 233,
+    "same_threats_wait": 13.1
    },
    "Both (Gapwatch)": {
     "nights": 200,
     "threats": 606,
     "caught": 482,
     "recall": 79.5,
-    "false_per_night": 1.68,
-    "precision": 59.0,
-    "asks_per_night": 1.76,
+    "false_per_night": 1.61,
+    "precision": 59.9,
+    "asks_per_night": 1.75,
     "pointless_per_night": 0.8,
     "caught_or_asked": 84.2,
     "withdrawn_per_night": 0.07,
     "median_wait_min": 8.9,
     "longest_gap_min": 17.4,
     "unwatched_pct": 79.0,
-    "same_threats": 232,
+    "same_threats": 233,
     "same_threats_wait": 12.5
    }
   }
@@ -1513,8 +1513,8 @@
  },
  "scale": {
   "frames": 2342,
-  "ms_per_frame": 0.07,
-  "frames_per_second": 14624,
+  "ms_per_frame": 0.03,
+  "frames_per_second": 31249,
   "looks_per_month": 37472,
   "share_needing_llm": 0.57,
   "text_dollars_month": 9.08,
@@ -1530,7 +1530,7 @@
  "charge_sweep": {
   "40": {
    "recall": 92.4,
-   "false_per_night": 0.15,
+   "false_per_night": 0.17,
    "longest_gap_min": 13.5
   },
   "50": {

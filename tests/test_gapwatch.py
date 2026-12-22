@@ -393,3 +393,63 @@ def test_client_sanitizes_secret_in_error():
     with pytest.raises(LLMUnavailable) as exc:
         c.ask([{"role": "user", "content": "hi"}], "test")
     assert secret not in str(exc.value) and "HTTP 401" in str(exc.value)
+
+
+# ---- counting visits and giving recommendations ----------------------------------------------
+def test_f150_question_answers_twice(index):
+    a = ask("How many times did the blue Ford F150 enter today?", index, TITLES, "day-15")
+    assert "twice" in a["answer"] and "12:00" in a["answer"] and len(a["frames"]) == 2
+
+
+@pytest.mark.parametrize("q", ["Did the F-150 enter twice today?", "how often did the f150 come?"])
+def test_visit_count_other_wordings(index, q):
+    assert "came twice" in ask(q, index, TITLES, "day-15")["answer"]
+
+
+def test_visits_across_nights_and_not_in_this_watch(index):
+    assert index.visits("silver van")["total"] >= 3
+    assert ask("How many times did the blue F150 come?", index, TITLES, "night-17")["answer"].startswith("Not in this watch")
+
+
+def test_f150_is_not_every_truck(index):
+    assert all("F150" in f["says"] for f in index.find("f150", watch="day-15", limit=100)["frames"])
+
+
+def test_one_open_gate_is_one_visit(index):
+    assert index.visits("gate", watch="night-16")["total"] == 1
+
+
+def test_every_rule_has_advice_and_incidents_carry_it(watches):
+    assert all(r["advice"] for r in web.RULES)
+    assert all(i["advice"] for r in watches.values() for i in r["incidents"])
+
+
+@pytest.mark.parametrize("q,word", [("What should I do about the break-in?", "siren"), ("any recommendations?", "siren"), ("what do we do about the van?", "guard"),
+                                    ("The worker is hurt, what should I do?", "medic")])
+def test_recommendations(index, q, word):
+    a = ask(q, index, TITLES, "night-17")
+    assert word in a["answer"] and a["frames"]
+
+
+def test_no_recommendation_without_an_alert(index):
+    assert "Nothing here needs action" in ask("what should I do?", index, TITLES, "day-15")["answer"]
+
+
+def test_every_page_is_reachable_on_vercel():
+    assert "rewrites" not in json.loads((web.ROOT / "vercel.json").read_text(encoding="utf-8"))
+
+
+def test_blurry_view_does_not_mean_it_left():
+    a, _ = feed([(NIGHT, "garage", "Blue Ford F150 truck parked at the garage", "low")])
+    for n in range(1, 6):
+        a.observe(f"N1-{n + 1}", NIGHT + 900 * n, "Dark shape at the garage, too dark to see details", over("garage"), "patrol")
+    assert a.memory.entities[0].gone is None and a.memory.entities[0].visits == 1
+
+
+def test_van_parked_all_night_is_one_visit(index):
+    assert index.visits("silver van", watch="night-17")["total"] == 1
+
+
+def test_no_claim_about_how_many_different_people(index):
+    a = ask("how many people were there?", index, TITLES, "night-17")["answer"]
+    assert a.startswith("5 visits") and "could be the same person" in a

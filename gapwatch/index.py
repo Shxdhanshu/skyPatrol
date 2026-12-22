@@ -4,14 +4,15 @@ import json
 import sqlite3
 
 from gapwatch.memory import LOOK_LASTS_S
-from gapwatch.reader import KIND, SAME
+from gapwatch.reader import KIND, MAKES, SAME
 from gapwatch.site import LABELS, clock, parse_clock
 
 SCHEMA = """
 create table watches(id text primary key, night text, title text, t0 real, t1 real);
 create table frames(id text primary key, watch text, t real, clock text, zone text, view text, text text, lat real, lon real, alt real, battery real);
 create table sightings(frame text, watch text, t real, zone text, kind text, label text, colour text, make text, activity text, role text, says text);
-create table alerts(id text primary key, watch text, t real, clock text, zone text, severity text, rule text, title text, why text, frames text, incident text);
+create table alerts(id text primary key, watch text, t real, clock text, zone text, severity text, rule text, title text, why text, frames text, incident text, advice text, withdrawn text);
+create table visits(watch text, t real, clock text, last real, zone text, kind text, label text, colour text, make text, role text, activity text, name text, frame text);
 create index f_time on frames(watch, t); create index f_zone on frames(zone, t);
 create index s_label on sightings(label, t); create index s_kind on sightings(kind, t);
 """
@@ -43,9 +44,13 @@ class Index:
             d.executemany("insert into sightings values(?,?,?,?,?,?,?,?,?,?,?)",
                           [(s["id"], w, s["t"], s["zone"], q["kind"], q.get("label", ""), q.get("colour"), q.get("make"), q.get("activity"),
                             q.get("role"), q["says"]) for q in s["readings"]])
-        d.executemany("insert into alerts values(?,?,?,?,?,?,?,?,?,?,?)",
+        d.executemany("insert into alerts values(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       [(a["id"], w, a["t"], a["clock"], a["zone"], a["severity"], a["rule"], a["title"], "; ".join(a["why"]), json.dumps(a["frames"]),
-                        a["incident"]) for a in r["alerts"]])
+                        a["incident"], a["advice"], a["withdrawn"]) for a in r["alerts"]])
+        for e in r["entities"]:
+            for t, frame, last in e["arrivals"]:
+                d.execute("insert into visits values(?,?,?,?,?,?,?,?,?,?,?,?,?)", (w, t, clock(t), last, e["zone"], e["kind"], e["label"], e["colour"],
+                                                                            e["make"], e["role"], e["activity"], e["name"], frame))
         d.commit()
         return self
 
@@ -91,7 +96,7 @@ class Index:
         t1 = parse_clock(time_to, t0) if time_to else w["t1"]
         return max(t0, w["t0"]), min(max(t1, t0), w["t1"])
 
-    # ---- the four lookups; people, the offline answerer and the LLM all use these same ones ----
+    # ---- the five lookups; people, the offline answerer and the LLM all use these same ones ----
     def find(self, thing=None, zone=None, watch=None, time_from=None, time_to=None, limit=12):
         """Frames where something was seen. thing can be an object ("truck"), a colour, a make, an action or any word."""
         sql, args = "select f.id, f.watch, f.clock, f.zone, f.view, f.text, group_concat(s.says, '; ') says from frames f join sightings s on s.frame = f.id where 1=1", []
@@ -99,7 +104,9 @@ class Index:
             word = {"people": "person", "anyone": "person", "someone": "person", "anybody": "person", "vehicles": "vehicle", "animals": "animal"}.get(word, word)
             word = word[:-1] if word.endswith("s") and word[:-1] in KIND else word
             label = SAME.get(word, word)
-            if word in ("person", "vehicle", "animal", "fire", "gate", "object", "unclear"):
+            if word in MAKES:       # "f150" means that make, not every truck
+                sql, args = sql + " and lower(coalesce(s.make,'')) like ?", args + [f"%{word}%"]
+            elif word in ("person", "vehicle", "animal", "fire", "gate", "object", "unclear"):
                 sql, args = sql + " and s.kind = ?", args + [word]
             elif word in KIND and KIND[word] == "person" and word not in ("guard", "staff", "courier"):
                 sql, args = sql + " and s.kind = 'person'", args
@@ -117,9 +124,38 @@ class Index:
         step = max(1, len(rows) // max(1, limit))
         return dict(total=len(rows), nights=sorted({r["watch"] for r in rows}), frames=rows[::step][:limit])
 
+    def visits(self, thing=None, zone=None, watch=None):
+        """How many times something came. A new visit counts only after the drone saw the place without it."""
+        sql, args = "select * from visits where kind != 'object'", []
+        for word in (thing or "").lower().replace("-", "").split():
+            word = word[:-1] if word.endswith("s") and word[:-1] in KIND else word
+            word = {"people": "person", "anyone": "person", "anybody": "person", "vehicles": "vehicle", "animals": "animal"}.get(word, word)
+            if word in MAKES:
+                sql, args = sql + " and lower(coalesce(make,'')) like ?", args + [f"%{word}%"]
+            elif word in ("person", "vehicle", "animal", "fire", "gate") or KIND.get(word) == "person" and word not in ("guard", "staff", "courier"):
+                sql, args = sql + " and kind = ?", args + [KIND.get(word, word)]
+            else:
+                sql, args = sql + " and ? in (label, colour, role, activity)", args + [SAME.get(word, word)]
+        for col, v in (("zone", zone), ("watch", watch)):
+            if v:
+                sql, args = sql + f" and {col} = ?", args + [v]
+        out = []
+        for r in self._rows(sql + " order by watch, t", args):
+            # the drone can lose sight of one thing for a while; under 30 minutes that is the same visit
+            same = next((v for v in out if (v["watch"], v["zone"], v["kind"], v["colour"], v["make"]) == (r["watch"], r["zone"], r["kind"], r["colour"], r["make"])
+                         and r["t"] - v["last"] <= 1800), None)
+            if same:
+                same["last"] = max(same["last"], r["last"])
+            else:
+                out.append(r)
+        # vehicles can be told apart by colour and make; people cannot, so no claim is made about how many different people came
+        kinds = {(v["kind"], v["colour"], v["make"], v["label"]) for v in out}
+        return dict(total=len(out), different=None if any(v["kind"] == "person" for v in out) else len(kinds),
+                    visits=[dict(name=v["name"], place=LABELS[v["zone"]], clock=v["clock"], watch=v["watch"], frame=v["frame"]) for v in out[:12]])
+
     def alerts(self, watch=None, severity=None, zone=None):
         """Alerts with the rule that fired and the evidence."""
-        sql, args = "select id, watch, clock, zone, severity, rule, title, why, frames, incident from alerts where 1=1", []
+        sql, args = "select id, watch, clock, zone, severity, rule, title, why, frames, incident, advice, withdrawn from alerts where 1=1", []
         for col, v in (("watch", watch), ("severity", severity), ("zone", zone)):
             if v:
                 sql, args = sql + f" and {col} = ?", args + [v]

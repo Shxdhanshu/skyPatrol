@@ -28,6 +28,7 @@ class Entity:
     frames: list = field(default_factory=list)
     link: str = "first sighting"    # why we think later sightings are the same thing
     visits: int = 1
+    arrivals: list = field(default_factory=list)     # [[first seen, frame id, last seen]], one per visit
     gone: float | None = None
     empty_looks: int = 0
     earlier: list = field(default_factory=list)  # nights this vehicle was seen before
@@ -101,9 +102,11 @@ class Memory:
                 e = Entity(f"{self.prefix}{r.kind[0].upper()}{len(self.entities) + 1}", r.kind, r.label, zone, t, t)
                 self._check_history(e, r)
                 self.entities.append(e)
+                e.arrivals.append([t, frame_id, t])
                 note = "new"
             elif e.gone is not None:
                 e.visits, e.gone, e.zone, note = e.visits + 1, None, zone, "returned"
+                e.arrivals.append([t, frame_id, t])
             else:
                 note = "still there" if e.zone == zone else f"moved here from {ZONES[e.zone]['label'].lower()}"
                 e.zone = zone
@@ -116,6 +119,7 @@ class Memory:
             looks_worse = (r.kind == "fire" or r.activity in URGENT) and e and e.activity != r.activity and e.kind != "fire"
             if e and view != "low" and not looks_worse:
                 e.last, e.empty_looks = max(e.last, t), 0
+                e.arrivals[-1][2] = e.last
                 e.frames.append(frame_id)
                 e.link = e.link if e.link.startswith("strong") else "likely: same place, minutes apart"
                 used.add(e.id)
@@ -123,9 +127,9 @@ class Memory:
             else:
                 self._ask(frame_id, t, zone, r)
         for e in here:      # only a look can prove that something left
-            if e.id not in used and t >= e.last:
+            if e.id not in used and t >= e.last and not poor:     # a blurry view is not proof that it left
                 e.empty_looks += 1
-                if (good_view and not poor) or e.empty_looks >= (3 if e.kind == "vehicle" else 2):
+                if good_view or e.empty_looks >= (3 if e.kind == "vehicle" else 2):
                     e.gone = t
         self._answer(t, zone, view, good_view, result, poor, readings)
         for r in come_back:
@@ -167,6 +171,7 @@ class Memory:
         e.label = r.label if e.label in ("", "vehicle", "animal") else e.label
         e.first, e.last = min(e.first, t), max(e.last, t)
         e.empty_looks = 0
+        e.arrivals[-1][2] = max(e.arrivals[-1][2], t)
         e.frames.append(frame_id)
         e.link = link or e.link
         e.name = r.model_copy(update={f: getattr(e, f) for f in ("label", "colour", "make", "clothing", "role", "activity", "tools")}).describe()

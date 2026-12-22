@@ -59,7 +59,7 @@ class RuleBook:
             why.append("same colour and make seen on " + ", ".join(e.earlier))
         if not confirmed:
             why.append("not confirmed yet: no battery or too windy for a closer look, will come back")
-        alert = dict(confirmed=confirmed, withdrawn=None, id=f"{self.prefix}A{len(self.alerts) + 1}", rule=rule["id"], says=rule["says"], severity=rule["severity"],
+        alert = dict(confirmed=confirmed, withdrawn=None, id=f"{self.prefix}A{len(self.alerts) + 1}", rule=rule["id"], says=rule["says"], advice=rule.get("advice", ""), severity=rule["severity"],
                      zone=zone, t=t, clock=clock(t), entity=e.id, title=f"{e.name[:1].upper() + e.name[1:]} at {place}, {clock(t)}",
                      why=why, frames=e.frames[-6:], link=e.link)
         self.alerts.append(alert)
@@ -91,11 +91,11 @@ class RuleBook:
         if inc is None:
             related = [i["id"] for i in self.incidents if a["t"] - i["last"] <= RELATED_MIN * 60]
             inc = dict(id=f"{self.prefix}I{len(self.incidents) + 1}", zone=a["zone"], first=a["t"], last=a["t"], severity=a["severity"],
-                       title=a["title"], alerts=[], entities=[], related=related, done=[], verdict="open",
+                       title=a["title"], advice=a["advice"], alerts=[], entities=[], related=related, done=[], verdict="open",
                        can_mute=rule["id"] not in NON_MUTABLE_RULES and rule["severity"] != "critical")
             self.incidents.append(inc)
         elif RANK[a["severity"]] > RANK[inc["severity"]]:
-            inc.update(severity=a["severity"], title=a["title"])
+            inc.update(severity=a["severity"], title=a["title"], advice=a["advice"])
         if rule["id"] in NON_MUTABLE_RULES or rule["severity"] == "critical":
             inc["can_mute"] = False
         inc["alerts"].append(a["id"])

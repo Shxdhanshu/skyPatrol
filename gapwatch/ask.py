@@ -1,4 +1,4 @@
-"""Follow-up questions. The offline answerer and the LLM use the same four lookups and must show their evidence."""
+"""Follow-up questions. The offline answerer and the LLM use the same five lookups and must show their evidence."""
 import re
 
 from gapwatch.reader import ACTIVITY, COLOURS, KIND, MAKES, ROLE
@@ -11,7 +11,9 @@ SCHEMA = [dict(type="function", function=dict(name=n, description=d, parameters=
     ("find", "Find frames where something was seen.", dict(
         thing=dict(type="string", description="object, colour, make or action, e.g. 'blue truck'"), zone=dict(type="string", enum=list(LABELS)),
         watch=dict(type="string"), time_from=dict(type="string", description="HH:MM"), time_to=dict(type="string", description="HH:MM")), []),
-    ("alerts", "List alerts and why they fired.", dict(watch=dict(type="string"), severity=dict(type="string", enum=["medium", "high", "critical"]),
+    ("visits", "Count how many times something came, with the time of each visit. Use this for 'how many times' or 'twice'.", dict(
+        thing=dict(type="string"), zone=dict(type="string", enum=list(LABELS)), watch=dict(type="string")), []),
+    ("alerts", "List alerts, why they fired, and the advice for each.", dict(watch=dict(type="string"), severity=dict(type="string", enum=["medium", "high", "critical"]),
                                                        zone=dict(type="string", enum=list(LABELS))), []),
     ("coverage", "When the drone was and was not watching a zone.", dict(watch=dict(type="string"), zone=dict(type="string", enum=list(LABELS)),
                                                                       time_from=dict(type="string"), time_to=dict(type="string")), ["watch"]),
@@ -61,6 +63,23 @@ def _thing(q):
     return " ".join(dict.fromkeys(keep))
 
 
+ADVICE = re.compile(r"recommend|\badvi[cs]e\b|\bnext steps?\b|\bwhat now\b|\b(should|must|can|do) (i|we) (do|respond|react)\b|\bwhat to do\b")
+COUNT = re.compile(r"\bhow (many|often)\b|\b(once|twice|thrice)\b|\bnumber of times\b")
+TOPICS = {  # words in a question -> the rules it is about
+    r"break.?ins?|intruders?|burglars?|thie(f|ves)|cut(ting)?|climb(ing)?|forc(ed|ing)|lock|crowbar": ("breach", "tools", "restricted_person"),
+    r"fire|smoke|burning": ("fire",), r"collapsed|injured|hurt|lying|ground|medic": ("person_down",), r"loiter\w*|hanging around": ("loitering_seen", "loitering_time"),
+    r"van|truck|vehicle|car": ("vehicle_returns", "night_vehicle"), r"open|unlocked": ("gate_open",)}
+RANK = {"critical": 0, "high": 1, "medium": 2}
+
+
+def _times_word(n):
+    return {1: "once", 2: "twice"}.get(n, f"{n} times")
+
+
+def _plain(name):
+    return re.sub(r" (parked|driving|unloading|walking|standing)$", "", name)
+
+
 def _cite(f, many):
     return f"{f['says'].split('; ')[0]} at {f['place'].lower()}, {f['clock']}{' (' + f['watch'] + ')' if many else ''} [{f['id']}]"
 
@@ -81,6 +100,37 @@ def ask_offline(q, tools, watches, current):
         text = " ".join(f"{z['place']}: {z['unwatched_min']} min unwatched, longest " +
                         (f"{z['longest_gaps'][0]['start']} to {z['longest_gaps'][0]['end']}." if z["longest_gaps"] else "none.") for z in worst)
         return dict(answer=f"Between {got['start']} and {got['end']}. {text} Anything that happened only in those gaps would not be in my log.", used=used)
+    if ADVICE.search(q):
+        found = [a for a in use("alerts", watch=watch, zone=zone)["alerts"] if not a["withdrawn"]]
+        about = {r for words, rules in TOPICS.items() if re.search(rf"\b({words})\b", q) for r in rules}
+        if about:
+            found = [a for a in found if a["rule"] in about]
+        if not found:
+            return dict(answer="Nothing here needs action: no alert matches that.", used=used)
+        first = {}      # one piece of advice per incident, from its most serious alert
+        for a in sorted(found, key=lambda a: RANK[a["severity"]]):
+            first.setdefault(a["incident"], a)
+        return dict(answer=" ".join(f"{a['title']} ({a['severity']}): {a['advice']} [{a['frames'][-1]}]" for a in list(first.values())[:3]), used=used)
+    if COUNT.search(q) and not thing and re.search(r"\b(gate|door)\b", q) and re.search(r"\b(open|unlocked)\b", q):
+        thing = "gate"
+    if COUNT.search(q) and thing and not t0 and not t1 and not re.search(r"\b(frames?|alerts?|incidents?)\b", q):
+        got = use("visits", thing=thing, zone=zone, watch=watch)
+        lead = ""
+        if not got["total"] and watch and not zone:
+            got = use("visits", thing=thing)
+            lead = "Not in this watch, but I have seen it before. " if got["total"] else ""
+        if got["total"]:
+            v, many = got["visits"], len({x["watch"] for x in got["visits"]}) > 1 or bool(lead)
+            when = "; ".join(f"{x['clock']} at {x['place'].lower()}{' (' + watches.get(x['watch'], x['watch']) + ')' if many else ''} [{x['frame']}]" for x in v[:6])
+            if got["different"] == 1 and not v[0]["name"].startswith(("gate", "fire", "smoke")):
+                text = f"The {_plain(v[0]['name'])} came {_times_word(got['total'])}: {when}."
+            elif got["different"] == 1:
+                text = f"{_plain(v[0]['name']).capitalize()}, {_times_word(got['total'])}: {when}."
+            else:
+                each = "; ".join(f"{_plain(x['name'])}, {x['clock']} at {x['place'].lower()} [{x['frame']}]" for x in v[:6])
+                note = " Some could be the same person, I can only go by clothes." if got["different"] is None and got["total"] > 1 else ""
+                text = f"{got['total']} visit{'s' if got['total'] != 1 else ''}: {each}.{note}"
+            return dict(answer=lead + text + (f" And {got['total'] - 6} more." if got["total"] > 6 else ""), used=used)
     if re.search(r"\b(alerts?|alarms?|incidents?|wrong|threats?|suspicious|happened|happen|why|critical|serious)\b", q) and not thing:
         got = use("alerts", watch=watch, zone=zone, severity="critical" if "critical" in q or "serious" in q else None)
         if not got["total"]:
@@ -118,7 +168,7 @@ def ask_offline(q, tools, watches, current):
 
 
 def ask(question, index, watches, current, jobs=None):
-    tools = dict(find=index.find, alerts=index.alerts, coverage=index.coverage, objects=index.objects)
+    tools = dict(find=index.find, visits=index.visits, alerts=index.alerts, coverage=index.coverage, objects=index.objects)
     got, by = None, "offline"
     if jobs and jobs.client.ready():
         got = jobs.answer(question, tools, SCHEMA, "; ".join(f"{k} = {v}" for k, v in watches.items()), current)

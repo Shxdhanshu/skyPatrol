@@ -2,9 +2,11 @@
 # when      = conditions, all must hold
 # urgent    = fire even if the view was poor (waiting for a better look would cost more than a false alarm)
 # automatic = safe actions the agent takes alone    approval = actions a human must approve
+# advice    = what the operator is told to do next
 [[rule]]
 id = "breach"
 says = "Someone is getting through the perimeter"
+advice = "Treat it as a break-in: sound the siren and send guards now, never one alone. Call the police if the person is still there."
 severity = "critical"
 urgent = true
 when = { kind = "person", activity = ["cutting", "climbing", "forcing"], not_role = ["guard", "staff"] }
@@ -13,6 +15,7 @@ approval = ["sound_siren", "send_guard"]
 [[rule]]
 id = "tools"
 says = "Person carrying break-in tools at night"
+advice = "Send guards to stop and question this person before anything is damaged, and check nearby locks and fences."
 severity = "critical"
 when = { kind = "person", has_tools = true, night = true, not_role = ["guard", "staff"] }
 automatic = ["track", "record"]
@@ -20,6 +23,7 @@ approval = ["send_guard"]
 [[rule]]
 id = "fire"
 says = "Smoke or fire"
+advice = "Call the fire service now, clear people from the area, and keep the drone overhead to show where it is spreading."
 severity = "critical"
 urgent = true
 when = { kind = "fire" }
@@ -28,6 +32,7 @@ approval = ["call_fire_service"]
 [[rule]]
 id = "person_down"
 says = "Person lying on the ground"
+advice = "Send a medic or first-aider now and keep the drone overhead to guide them in."
 severity = "critical"
 when = { kind = "person", activity = ["lying"] }
 automatic = ["track", "record"]
@@ -35,6 +40,7 @@ approval = ["send_medic"]
 [[rule]]
 id = "restricted_person"
 says = "Unknown person in a restricted area"
+advice = "Send a guard to check who this is and walk them out of the restricted area."
 severity = "high"
 when = { kind = "person", restricted = true, not_role = ["guard", "staff"] }
 automatic = ["track", "record"]
@@ -42,6 +48,7 @@ approval = ["send_guard"]
 [[rule]]
 id = "loitering_seen"
 says = "Person loitering at night"
+advice = "Play a speaker warning first. If the person is still there on the next look, send a guard."
 severity = "high"
 when = { kind = "person", activity = ["loitering"], night = true, not_role = ["guard", "staff"] }
 automatic = ["track", "record"]
@@ -49,6 +56,7 @@ approval = ["speaker_warning", "send_guard"]
 [[rule]]
 id = "loitering_time"
 says = "Person stayed 5 minutes or more at night"
+advice = "Play a speaker warning first. If the person is still there on the next look, send a guard."
 severity = "high"
 when = { kind = "person", stayed_min = 5, night = true, not_role = ["guard", "staff"] }
 automatic = ["track", "record"]
@@ -56,6 +64,7 @@ approval = ["speaker_warning", "send_guard"]
 [[rule]]
 id = "gate_open"
 says = "Gate or door left open at night"
+advice = "Send a guard to close and lock it, and check whether anyone came in while it was open."
 severity = "medium"
 when = { kind = "gate", night = true }
 automatic = ["record"]
@@ -63,6 +72,7 @@ approval = ["send_guard"]
 [[rule]]
 id = "vehicle_returns"
 says = "Same vehicle seen here on an earlier night"
+advice = "Send a guard to note the number plate and speak to the driver. Repeat visits can mean someone is studying the site."
 severity = "high"
 when = { kind = "vehicle", night = true, earlier_nights = 1, not_role = ["courier"] }
 automatic = ["track", "record"]
@@ -70,6 +80,7 @@ approval = ["send_guard"]
 [[rule]]
 id = "night_vehicle"
 says = "Unknown vehicle at night"
+advice = "Check the visitor list. If nobody is expected, note the number plate and look again."
 severity = "medium"
 when = { kind = "vehicle", night = true, not_role = ["courier"] }
 automatic = ["record"]

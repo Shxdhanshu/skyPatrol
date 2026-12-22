@@ -18,4 +18,7 @@ Engineering notes and defects caught during development and live testing of **Sk
 | Capitalization mismatch bypassed `llm_cache.json` | Cached 157 entries still scored 25/40 offline | Added normalized lowercase/sentence-case fallback lookup in `Cache.get()` |
 | Gemini `gemini-2.5-flash-lite` returned 404 | Live probe against `generativelanguage` | Switched default model to live `gemini-3.5-flash-lite` (confirmed 200 OK + tool calls) |
 | Minor LLM field slips (`colour: "gloves"`, `tools: ["lock"]`) | Cache inspection | Added attribute normalization in `guard.py` before caching |
+| "How many times" was answered with a frame count | Asking the brief's own F150 question | Visits saved to the index, new `visits` lookup |
+| A van parked all night was logged as two visits | Checking visit counts against the scenario | A blurry view no longer counts as proof that something left |
+| Every page returned 404 on Vercel | Running Vercel's build locally | Removed the catch-all rewrite in `vercel.json` |
 | Redundant condition in `app.py` | Code review | Simplified `text[:1] + text[1:] in typed` to `text in typed` |
