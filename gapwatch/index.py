@@ -101,7 +101,9 @@ class Index:
         """Frames where something was seen. thing can be an object ("truck"), a colour, a make, an action or any word."""
         sql, args = "select f.id, f.watch, f.clock, f.zone, f.view, f.text, group_concat(s.says, '; ') says from frames f join sightings s on s.frame = f.id where 1=1", []
         for word in (thing or "").lower().replace("-", "").split():
-            word = {"people": "person", "anyone": "person", "someone": "person", "anybody": "person", "vehicles": "vehicle", "animals": "animal"}.get(word, word)
+            if word in ("down", "over", "around", "about", "there", "here", "the", "a", "an", "with", "carrying", "holding", "seen", "found"):
+                continue
+            word = {"people": "person", "anyone": "person", "someone": "person", "anybody": "person", "vehicles": "vehicle", "animals": "animal", "collapsed": "lying", "unconscious": "lying", "fallen": "lying"}.get(word, word)
             word = word[:-1] if word.endswith("s") and word[:-1] in KIND else word
             label = SAME.get(word, word)
             if word in MAKES:       # "f150" means that make, not every truck

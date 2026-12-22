@@ -58,9 +58,9 @@ def frame_reading(raw, text, offline):
     return FrameReading(readings=good, source="llm")
 
 
-def answer_problem(answer, evidence):
-    """Why an answer must not be shown, or None if every frame id and time in it came from the tools."""
-    text = json.dumps(evidence)
+def answer_problem(answer, evidence, question=""):
+    """Why an answer must not be shown, or None if every frame id and time came from tools or the user's question."""
+    text = json.dumps(evidence) + "\n" + (question or "")
     if not answer.strip():
         return "empty answer"
     for pattern, what in ((FRAME_ID, "frame"), (CLOCK, "time")):

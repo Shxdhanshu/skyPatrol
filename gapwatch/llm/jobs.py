@@ -74,7 +74,7 @@ class Jobs:
         except LLMUnavailable:
             return None
         text = (got.get("content") or "").strip()
-        problem = guard.answer_problem(text, [u["result"] for u in used]) if used else "answered without looking anything up"
+        problem = guard.answer_problem(text, [u["result"] for u in used], question) if used else "answered without looking anything up"
         if problem:
             self._reject("answer a question", f"{text[:160]} ({problem})")
             return None

@@ -26,6 +26,15 @@ from gapwatch.world import WATCHES, WORDING
 
 app = FastAPI(title="SkyPatrol")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
 jobs = Jobs(Client(), Cache())
 Zone = Literal["main_gate", "garage", "parking", "loading_bay", "east_fence", "north_fence", "chemical_store"]
 TITLES = {k: v["title"] for k, v in WATCHES.items()}
@@ -181,7 +190,7 @@ def health():
     return dict(ok=True, llm=jobs.client.status(), rejected=jobs.rejected)
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def page():
     return FileResponse(ROOT / "web/index.html")
 

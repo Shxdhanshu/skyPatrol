@@ -5,7 +5,7 @@ from gapwatch.site import ROOT, ZONES, clock, is_night
 
 RULES = tomllib.loads((ROOT / "data/rules.toml").read_text(encoding="utf-8"))["rule"]
 RANK = {"medium": 1, "high": 2, "critical": 3}
-NON_MUTABLE_RULES = {"breach", "tools", "fire", "person_down"}  # hard safety floor: operator verdicts cannot quiet these
+NON_MUTABLE_RULES = {"weapon", "breach", "tools", "fire", "person_down"}  # hard safety floor: operator verdicts cannot quiet these
 JOIN_MIN, RELATED_MIN = 30, 60
 ACTION_TEXT = {
     "track": "Kept the drone checking back on it", "record": "Saved the frames as evidence",
@@ -21,6 +21,7 @@ def holds(when, e, reading, zone, t):
         "activity": lambda v: e.activity in v,
         "not_role": lambda v: e.role not in v,
         "has_tools": lambda v: bool(e.tools) == v,
+        "has_weapon": lambda v: bool({"gun", "knife"} & {t.lower() for t in e.tools}) == v,
         "night": lambda v: is_night(t) == v,
         "restricted": lambda v: bool(ZONES[zone].get("restricted")) == v,
         "stayed_min": lambda v: e.stayed_min() >= v,
@@ -83,6 +84,9 @@ class RuleBook:
                 inc = next(i for i in self.incidents if i["id"] == a["incident"])
                 if all(x["withdrawn"] for x in self.alerts if x["incident"] == inc["id"]):
                     inc["withdrawn"] = a["withdrawn"]
+                    for act in self.actions:
+                        if act["incident"] == inc["id"] and act["status"] == "waiting":
+                            act["status"] = "cancelled"
         return out
 
     def _group(self, a, rule):

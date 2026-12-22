@@ -57,7 +57,7 @@ def _thing(q):
     words = re.findall(r"[a-z0-9]+", q.replace("f-150", "f150").replace("pick-up", "pickup"))
     singular = [w[:-1] if w.endswith("s") and w[:-1] in KIND else w for w in words]
     skip = {"day", "movement", "something", "someone", "light"}
-    keep = [w for w in singular if (w in KIND or w in COLOURS or w in MAKES or w in ROLE or w in ("people", "anyone", "anybody", "vehicle", "animal")
+    keep = [w for w in singular if (w in KIND or w in COLOURS or w in MAKES or w in ROLE or w in ("people", "anyone", "anybody", "vehicle", "animal", "gun", "knife", "weapon", "firearm")
                                     or ACTIVITY.get(w) in ("cutting", "climbing", "forcing", "loitering", "lying")) and w not in skip]
     if not keep and re.search(r"\b(who|someone|somebody)\b", q):
         keep = ["person"]

@@ -33,6 +33,7 @@ class Entity:
     empty_looks: int = 0
     earlier: list = field(default_factory=list)  # nights this vehicle was seen before
     name: str = ""
+    last_clear: float | None = None  # last time a confirmed/clear look saw this entity (caps poor-view extension)
 
     def stayed_min(self):
         return (self.last - self.first) / 60
@@ -113,8 +114,8 @@ class Memory:
             self._merge(e, r, frame_id, t, link)
             used.add(e.id)
             result.append((e, r, note))
-        for r in poor:      # a poor view of something already identified here is not a new mystery
-            e = next((e for e in here if e.id not in used and t - e.last <= SAME_VISIT_MIN * 60 and
+        for r in poor:      # a poor view of something already identified here is not a new mystery — capped from last CLEAR look
+            e = next((e for e in here if e.id not in used and t - (e.last_clear if e.last_clear is not None else e.last) <= SAME_VISIT_MIN * 60 and
                       (r.kind in ("unclear", e.kind) or r.label == "shadow")), None)
             looks_worse = (r.kind == "fire" or r.activity in URGENT) and e and e.activity != r.activity and e.kind != "fire"
             if e and view != "low" and not looks_worse:
@@ -170,6 +171,7 @@ class Memory:
         e.tools = sorted({*e.tools, *r.tools})
         e.label = r.label if e.label in ("", "vehicle", "animal") else e.label
         e.first, e.last = min(e.first, t), max(e.last, t)
+        e.last_clear = max(e.last_clear, t) if e.last_clear is not None else t
         e.empty_looks = 0
         e.arrivals[-1][2] = max(e.arrivals[-1][2], t)
         e.frames.append(frame_id)

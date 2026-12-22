@@ -4,12 +4,21 @@
 # automatic = safe actions the agent takes alone    approval = actions a human must approve
 # advice    = what the operator is told to do next
 [[rule]]
+id = "weapon"
+says = "Person carrying a weapon"
+advice = "Treat as an armed threat: keep the drone at safe distance, sound the siren only if safe, and call police immediately."
+severity = "critical"
+urgent = true
+when = { kind = "person", has_weapon = true }
+automatic = ["track", "record"]
+approval = ["sound_siren", "send_guard"]
+[[rule]]
 id = "breach"
 says = "Someone is getting through the perimeter"
 advice = "Treat it as a break-in: sound the siren and send guards now, never one alone. Call the police if the person is still there."
 severity = "critical"
 urgent = true
-when = { kind = "person", activity = ["cutting", "climbing", "forcing"], not_role = ["guard", "staff"] }
+when = { kind = "person", activity = ["cutting", "climbing", "forcing"] }
 automatic = ["track", "record"]
 approval = ["sound_siren", "send_guard"]
 [[rule]]
