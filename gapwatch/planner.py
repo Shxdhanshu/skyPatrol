@@ -14,7 +14,7 @@ from gapwatch.site import ZONES, distance, is_night
 SPEED = 10.0                    # m/s
 VIEWS = {                       # altitude m, seconds on the spot
     "patrol": dict(alt=60, secs=20), "thermal": dict(alt=50, secs=25), "low": dict(alt=25, secs=60)}
-WORTH = {"what": 20.0, "who": 25.0}
+WORTH = {"what": 60.0, "who": 75.0}
 ANSWERS = {                     # chance that a view answers the question, at night (hand-set, see report)
     "patrol": {"what": 0.1, "who": 0.1}, "thermal": {"what": 0.8, "who": 0.1}, "low": {"what": 0.9, "who": 0.95}}
 MAX_AGE_MIN, TRACK_BOOST, CHECK_BACK_MIN = 30, 4, 3

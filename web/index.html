@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gapwatch: the drone guard that knows what it hasn't seen</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231b2450'/><rect x='13' width='7' height='32' fill='%23ffd400'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><strong>Gapwatch</strong><span>A drone guard that checks before it alarms, and tells you what it hasn't seen.</span></div>
+  <nav id="tabs">
+    <button data-tab="watch" aria-current="page">Watch</button><button data-tab="incidents">Incidents <b id="n-inc"></b></button>
+    <button data-tab="ask">Ask and search</button><button data-tab="results">Results</button><button data-tab="how">How it works</button>
+  </nav>
+</header>
+<main>
+<div class="bar" id="bar">
+  <label>Watch <select id="pick"></select></label>
+  <button id="play" class="main">Play</button>
+  <button id="next">Next event</button>
+  <label>Speed <select id="speed"><option value="900">Slow</option><option value="350" selected>Normal</option><option value="70">Fast</option></select></label>
+  <output id="clock">--:--</output>
+  <p id="summary"></p>
+</div>
+<p id="error" role="alert" hidden></p>
+
+<section id="tab-watch">
+  <div class="stage">
+    <div class="left">
+      <div id="map"></div>
+      <div class="key"><span>Just seen</span><i></i><span>30 min unseen</span></div>
+    </div>
+    <div class="now">
+      <div id="camera"></div>
+      <div id="why"></div>
+      <div id="approve"></div>
+      <h2>Agent log</h2>
+      <ol id="log"></ol>
+    </div>
+  </div>
+  <h2>Who was watching, when</h2>
+  <p class="note">Light strips are moments the drone was looking. Dark is time nobody saw. Click anywhere to jump there.</p>
+  <div id="ribbon"></div>
+  <div class="try">
+    <form id="f-sight">
+      <h2>Raise an alarm</h2>
+      <p class="note">Write what the camera first sees. Then pick what it really is. The agent is not told, it has to find out.</p>
+      <label>Place <select name="zone"></select></label>
+      <label class="wide">First view <input name="text" maxlength="300" value="blurry shape near the wire" required></label>
+      <label>Really is <select name="truth">
+        <option value="cutter">Someone cutting the fence</option><option value="guard">Our own guard</option><option value="dog">A dog</option>
+        <option value="tarp">A loose tarp</option><option value="fire">A fire</option><option value="steam">Steam from a vent</option>
+        <option value="prowler">A man hanging around</option><option value="lockpicker">Someone forcing a lock</option><option value="person_down">A worker who collapsed</option>
+        <option value="">Exactly what I wrote</option></select></label>
+      <button class="main">Raise alarm now</button>
+      <label class="file">Use a photo instead <input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+    </form>
+    <form id="f-cmd">
+      <h2>Command the drone</h2>
+      <p class="note">Your order goes first, but it cannot break the battery and wind limits.</p>
+      <label>Go to <select name="zone"></select></label>
+      <label>View <select name="view"><option value="low">Low and close</option><option value="thermal">Thermal</option><option value="patrol">Normal height</option></select></label>
+      <button class="main">Send drone now</button>
+    </form>
+    <form id="f-flags">
+      <h2>Switch parts off</h2>
+      <p class="note">See what each idea adds.</p>
+      <label class="check"><input type="checkbox" name="second_look" checked> Second look before alerting</label>
+      <label class="check"><input type="checkbox" name="gap_aware" checked> Short flights and check-backs</label>
+      <button type="button" id="reset">Clear my changes</button>
+    </form>
+  </div>
+</section>
+
+<section id="tab-incidents" hidden><div id="incidents"></div></section>
+
+<section id="tab-ask" hidden>
+  <div class="two">
+    <div>
+      <h2>Ask about any watch</h2>
+      <form id="f-ask"><input name="q" maxlength="300" placeholder="Was anyone at the garage at 00:20?" aria-label="Question" required><button class="main">Ask</button></form>
+      <div id="chips"></div>
+      <div id="answers"></div>
+    </div>
+    <div>
+      <h2>Every frame of this watch</h2>
+      <form id="f-find"><input name="q" placeholder="Filter: fence, van, 01:1, thermal" aria-label="Filter frames"><label>Place <select name="zone"><option value="">Anywhere</option></select></label></form>
+      <p class="note" id="n-frames"></p>
+      <div class="scroll"><table id="frames"></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-results" hidden><div id="results"></div></section>
+<section id="tab-how" hidden><div id="how"></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

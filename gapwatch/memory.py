@@ -125,7 +125,7 @@ class Memory:
         for e in here:      # only a look can prove that something left
             if e.id not in used and t >= e.last:
                 e.empty_looks += 1
-                if (good_view and not poor) or e.empty_looks >= 2:
+                if (good_view and not poor) or e.empty_looks >= (3 if e.kind == "vehicle" else 2):
                     e.gone = t
         self._answer(t, zone, view, good_view, result, poor, readings)
         for r in come_back:

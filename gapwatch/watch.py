@@ -40,6 +40,7 @@ class Analyst:
             alert = self.rules.check(e, r, zone, t, frame_id, confirmed=not weak_view)
             if alert:
                 frame["alerts"].append(alert["id"])
+                frame["log"][-1] = f"Alert, {alert['severity']}: {alert['says']}. {frame['log'][-1]}"
         if view == "low":
             frame["log"] += self.rules.recheck(zone, t, {e.id: e.name for e, r, _ in found if r is not None}, frame_id)
         for q in self.memory.questions:
@@ -99,10 +100,11 @@ def run(watch, second_look=True, gap_aware=True, seed=1, inputs=(), decisions=No
             stop = planner.blocked(at, order["zone"], view, battery, wind)
             if stop:
                 steps.append(dict(id=None, t=t, clock=clock(t), zone=at, view="refused", telemetry=world.telemetry(at, 60 if at != "dock" else 0, battery, t),
-                                  text=f"Refused: {stop}", readings=[], source="", log=[f"Refused to go to {LABELS[order['zone']].lower()}: {stop}"], alerts=[]))
+                                  text=f"Not safe now: {stop}", readings=[], source="", log=[f"Cannot go to {LABELS[order['zone']].lower()} now: {stop}"], alerts=[]))
                 if at != "dock" or battery < 60:
-                    todo.insert(0, dict(order, at=t + 600)) if order["type"] == "sighting" else None
-                    dock("Going home to charge")
+                    if order.get("tries", 0) < 3:       # keep the order and try again after charging
+                        todo.insert(0, dict(order, at=t + 600, tries=order.get("tries", 0) + 1))
+                    dock("Going home to charge, will go there afterwards")
                 continue
             pick = dict(zone=order["zone"], view=view, secs=planner.seconds_for(at, order["zone"], view))
             why = "You sent the drone here" if order["type"] == "command" else f"Alarm at {LABELS[order['zone']].lower()}: fly there now"
@@ -131,7 +133,7 @@ def run(watch, second_look=True, gap_aware=True, seed=1, inputs=(), decisions=No
         at = pick["zone"]
         if order and order["type"] == "sighting":
             for a in world.actors:      # the visitor's sighting starts when the drone gets there
-                if a.get("typed") == order["text"] and a["t0"] == order["at"]:
+                if a.get("typed") == order["text"] and a.get("first"):
                     a["t1"] = t + 1500
         tele = world.telemetry(at, planner.VIEWS[pick["view"]]["alt"], battery, t)
         frame = agent.observe(f"{code}{len(steps) + 1}", t, world.look(at, pick["view"], t), tele, pick["view"],
