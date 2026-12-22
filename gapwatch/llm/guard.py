@@ -5,14 +5,30 @@ import re
 from pydantic import ValidationError
 
 from gapwatch.models import FrameReading, Reading
+from gapwatch.reader import CLOTHES, COLOURS
 
 FRAME_ID = re.compile(r"\b[DNR]\d+-\d+\b")
 CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
 NUMBER = re.compile(r"\d+")
+NON_TOOLS = {"lock", "door", "gate", "fence", "mesh", "wall", "wire", "ground", "floor", "bag", "box"}
 
 
 def _plain(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def _normalize(r: Reading) -> Reading:
+    """Drop obvious attribute slips returned by LLMs (e.g. clothing words placed in colour)."""
+    if r.colour:
+        words = r.colour.lower().split()
+        colour = next((w for w in words if w in COLOURS), None)
+        garment = next((w for w in words if w in CLOTHES and w != "gloves"), None)
+        if garment and not r.clothing:
+            r.clothing = garment
+        r.colour = colour
+    if r.tools:
+        r.tools = [t for t in r.tools if t.strip().lower() not in NON_TOOLS]
+    return r
 
 
 def frame_reading(raw, text, offline):
@@ -31,7 +47,7 @@ def frame_reading(raw, text, offline):
             continue
         if r.quote and _plain(r.quote) in _plain(text):
             r.vague = r.vague or r.kind == "unclear"
-            good.append(r)
+            good.append(_normalize(r))
     if items and not good:
         return None
     # the model may add a danger but never remove one that the offline reader found

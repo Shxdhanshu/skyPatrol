@@ -1,4 +1,5 @@
-"""Remembers accepted model answers. The file is committed, so the public demo replays them without spending quota."""
+"""Persistent JSON cache for guard-approved model answers.
+Committed to git so the public demo replays cached reads without spending quota."""
 import hashlib
 import json
 
@@ -17,8 +18,24 @@ class Cache:
     def key(job, text):
         return hashlib.sha256(f"{VERSION}|{job}|{text}".encode()).hexdigest()[:20]
 
+    @staticmethod
+    def norm_key(job, text):
+        return hashlib.sha256(f"{VERSION}|{job}|{text.strip().lower()}".encode()).hexdigest()[:20]
+
     def get(self, job, text):
-        return self.items.get(self.key(job, text))
+        hit = self.items.get(self.key(job, text))
+        if hit is not None:
+            return hit
+        # Fall back to lowercase or sentence-cased match so capitalization differences reuse saved answers.
+        hit = self.items.get(self.norm_key(job, text))
+        if hit is not None or not text:
+            return hit
+        t = text.strip()
+        for variant in (t[0].upper() + t[1:], t[0].lower() + t[1:]):
+            hit = self.items.get(self.key(job, variant))
+            if hit is not None:
+                return hit
+        return None
 
     def put(self, job, text, value):
         if len(self.items) < 20_000:

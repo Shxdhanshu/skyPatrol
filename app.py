@@ -24,7 +24,7 @@ from gapwatch.site import LABELS, ROOT, SITE, ZONES
 from gapwatch.watch import run
 from gapwatch.world import WATCHES, WORDING
 
-app = FastAPI(title="Gapwatch")
+app = FastAPI(title="SkyPatrol")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 jobs = Jobs(Client(), Cache())
 Zone = Literal["main_gate", "garage", "parking", "loading_bay", "east_fence", "north_fence", "chemical_store"]
@@ -46,6 +46,7 @@ class Session(BaseModel):
     gap_aware: bool = True
     inputs: list[Input] = Field(default_factory=list, max_length=12)
     decisions: dict[str, Literal["approved", "declined"]] = Field(default_factory=dict, max_length=60)
+    verdicts: dict[str, Literal["confirmed", "false_alarm"]] = Field(default_factory=dict, max_length=60)
 
 
 class Question(BaseModel):
@@ -88,7 +89,7 @@ def recorded():
 def replay(s: Session):
     if s.watch not in WATCHES:
         raise HTTPException(404, "No such watch.")
-    if s.second_look and s.gap_aware and not s.inputs and not s.decisions:
+    if s.second_look and s.gap_aware and not s.inputs and not s.decisions and not s.verdicts:
         return recorded()[s.watch]
     for i in s.inputs:
         if i.type == "sighting" and (len(i.text.strip()) < 3 or i.zone == "dock" or i.truth and i.truth not in WORDING["dev"]):
@@ -96,10 +97,18 @@ def replay(s: Session):
     typed = {i.text for i in s.inputs}
 
     def read(text):     # only words typed by the visitor may trigger a live model call
-        return jobs.read(text, live=text[:1] + text[1:] in typed or text[:1].lower() + text[1:] in typed)
+        return jobs.read(text, live=text in typed or (text[:1].lower() + text[1:]) in typed)
 
-    return run(s.watch, s.second_look, s.gap_aware, inputs=[i.model_dump() for i in s.inputs], decisions=s.decisions,
-               history=recorded()[s.watch]["history_before"], read=read)
+    out = run(s.watch, s.second_look, s.gap_aware, inputs=[i.model_dump() for i in s.inputs], decisions=s.decisions,
+              history=recorded()[s.watch]["history_before"], read=read)
+    if s.verdicts:
+        for inc in out["incidents"]:
+            v = s.verdicts.get(inc["id"])
+            if v == "confirmed":
+                inc["verdict"] = "confirmed"
+            elif v == "false_alarm":
+                inc["verdict"] = "false_alarm" if inc.get("can_mute", False) else "false_alarm_kept_active"
+    return out
 
 
 def public(r):
@@ -111,6 +120,7 @@ def public(r):
 @app.get("/api/site")
 def site():
     return dict(name=SITE["name"], zones=ZONES, rules=RULES, llm=jobs.client.status()["on"],
+                llm_providers=jobs.client.status()["providers"],
                 watches=[dict(id=k, title=w["title"], story=w["story"], start=w["t0"], end=w["t1"]) for k, w in WATCHES.items()])
 
 
@@ -118,6 +128,16 @@ def site():
 def api_run(s: Session, request: Request):
     limit(request, "run", 60)
     return public(replay(s))
+
+
+@app.get("/api/search")
+def api_search(q: str, request: Request, watch: str | None = None):
+    limit(request, "search", 40)
+    index = Index()
+    for wid, r in recorded().items():
+        if not watch or wid == watch:
+            index.add(r)
+    return dict(query=q, fts=index.has_fts, results=index.search_text(q, watch=watch))
 
 
 @app.post("/api/ask")

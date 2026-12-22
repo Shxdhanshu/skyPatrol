@@ -1,0 +1,2748 @@
+{
+"01cb8bf89f30708e5ca9": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body walking past east fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"0249b939cf4d9c98a157": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": "dark",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"0332875d7b804bfa8511": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "Individual straddling the top rail",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "garage",
+"make": null,
+"quote": "garage",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"07a794694fbd7b912434": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "person",
+"make": null,
+"quote": "One warm upright body",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"07b7cfdc33f79e9c21fc": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body walking",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"081dbdf600d3a9d6fb00": {
+"readings": [
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, parking",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"0845a6f67ae63e12256c": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "patch",
+"make": null,
+"quote": "Odd patch of dark near garage, might be nothing",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"0a5fa0c85da9ba38cd23": {
+"readings": [
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "boxy vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"0adc3c28fd6d36febdba": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": "dark top",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"0c6664b6eaa2ec7807be": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at main gate",
+"role": null,
+"tools": [
+"snippers"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"0cb3348d8833136db58f": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": null,
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"0d866e70e850238949d2": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body at north fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"10621625205de39a9dde": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, main gate",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"109cfc6713722ecace99": "Wed 16 Dec: 3 incidents (Person in dark hoodie loitering at main gate, 23:55; Silver Ford Transit van parked at east fence, 00:23; Gate open at main gate, 03:29) in 458 looks, 0 unclear sightings left for a person, unseen time 17 min at garage.",
+"10aeb29fcc9cd2fc4b97": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"111b79f51a714cfb1dfd": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at parking",
+"role": null,
+"tools": [
+"snippers"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"11d1964bcb671cc92573": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping in the wind at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"1334a6ea2285a73b489f": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": "grey",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"1458b83a7dd9d7d26734": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "body",
+"make": null,
+"quote": "One warm upright body right at parking",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"15702bfd467b0dcb054c": {
+"readings": [
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "boxy vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"157879e7804718443171": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "figure",
+"make": null,
+"quote": "Murky figure",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"167b4389dc3a015d85b6": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body walking past garage",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"171102f04916aa8d822c": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, loading bay",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"1748536a098586b1646b": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"193a778500d472f36524": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, east fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"196c158e2bf6ae0b9d0b": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at chemical store",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"19c766d2cca8fc2ec585": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "barrier",
+"make": null,
+"quote": "Cannot tell if the barrier is shut at chemical store",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"19e3fcbd8ac9e0c1bd26": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": "grey",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters at north fence",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"1a6f61e8e9a177610685": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "haze",
+"make": null,
+"quote": "Mild lukewarm haze at loading bay, not spreading",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"1ad4de4834aacaf392a5": {
+"readings": [
+{
+"activity": "lying",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap sprawled on the floor",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"1ae8ec73b659408a1d04": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "main gate",
+"make": null,
+"quote": "main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"1b5059b88672509d4e1f": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body right at chemical store",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"1c7107e0071b9a797bd5": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "Individual straddling the top rail, east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"1cda2f5775a156dc2188": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "boxy vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by chemical store",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"22dd02d593a44ae81129": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "haze",
+"make": null,
+"quote": "Mild lukewarm haze at parking, not spreading",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"238cd7c842036c3fb283": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"290d9351244037c097fd": {
+"readings": [
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"2923168fa5c53babb710": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": "dark",
+"kind": "unclear",
+"label": "patch",
+"make": null,
+"quote": "Odd patch of dark near parking, might be nothing",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"2a7b0092d4a76fcb0dcd": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"2d3128e030a2b9ca6688": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "glow and haze",
+"make": null,
+"quote": "Glow and haze at chemical store",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"2de0f19d7ca5e6a0fa2c": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap in gloves jimmying the lock at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"2f9286861269c9f46d45": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"301c4ba61a3358b63971": {
+"readings": [],
+"unknown": []
+},
+"304a43ef98de1442f936": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body right at main gate",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"30d4e8a7458a4a4bd9c8": {
+"readings": [],
+"unknown": []
+},
+"33ea87ddfe8f9225e486": {
+"readings": [],
+"unknown": []
+},
+"34de4952a7625878b65f": {
+"readings": [],
+"unknown": []
+},
+"350f99794ed92123ca68": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": "dark",
+"kind": "unclear",
+"label": "patch",
+"make": null,
+"quote": "Odd patch of dark near east fence, might be nothing",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"36b294d16a93e13b4d7a": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting past main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"376593298279c8aa0930": {
+"readings": [
+{
+"activity": "lying",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap sprawled on the floor, not moving",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"37813a3e45661be7fcf9": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping in the wind at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"380cc66cc995bb5bb7fa": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, north fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"3c0945aed65fada3c3fe": {
+"readings": [],
+"unknown": []
+},
+"3c4b620f158105955d97": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, garage",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"3e698ef9b35ba2d5c62f": {
+"readings": [],
+"unknown": []
+},
+"4089b11542c98720ca97": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"449d73e24461323fb6e2": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": "grey",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters at garage",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"45f5a8529db154a098a6": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "shape",
+"make": null,
+"quote": "Low shape against the mesh, chemical store",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"45fb61a13bb79cb5a4ad": {
+"readings": [
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"467247b860b54a844d60": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "haze",
+"make": null,
+"quote": "Mild lukewarm haze at north fence, not spreading",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"4a82b91aa6c6f3225668": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"4a8fe6c72cd12d88121b": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "barrier",
+"make": null,
+"quote": "Cannot tell if the barrier is shut at garage",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"4b9d1bc3df80d8270e6f": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"4c430c3b126d7403a6f6": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "Individual straddling the top rail",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"4cacef7047b17df7d69a": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "haze",
+"make": null,
+"quote": "Mild lukewarm haze at east fence, not spreading",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"4d277f7eb4084c90b858": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting past garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"4e229b17f84d4e1cd453": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "haze",
+"make": null,
+"quote": "Mild lukewarm haze at garage, not spreading",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"510c2a0a47140ca3ed0e": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": "gloves",
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap in gloves",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "main gate",
+"make": null,
+"quote": "main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"53666b2d978a5ec938b7": {
+"readings": [],
+"unknown": []
+},
+"55dd22ed787eae8cc58c": "During 483 looks on Tue 15 Dec, there was 1 incident involving a Silver Ford Transit van parked at east fence at 01:43, with 0 unclear sightings left for a person, and a maximum unseen time of 15 min at main gate.",
+"57eb8b84ad1204ff4063": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"585979a8441cad1792f2": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body walking past chemical store",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"5af6ec6043a9cc7a3b56": {
+"readings": [
+{
+"activity": "lying",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap sprawled on the floor, not moving, east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"5ec631d725dfa8af7235": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"5f850c1852229ef24b70": "On Tue 15 Dec, property security recorded no incidents across 494 looks with 0 unclear sightings left for a person, while the longest unseen time was 14 min at main gate.",
+"612ecbbe2e8a07823b57": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": "dark top",
+"colour": "dark",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"617b7cb885ff4d286b7b": {
+"readings": [],
+"unknown": []
+},
+"657e93bd7e23f0ace54d": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "Individual straddling the top rail, main gate",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "main gate",
+"make": null,
+"quote": "main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"65829e7e89670611e5a5": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"69b7ec5941e3e25b6b66": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"6da7a72a415be0a9c8ca": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "person",
+"make": null,
+"quote": "One warm upright body",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"6dac9129afdd0dde5d9d": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": "grey",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters at loading bay",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+},
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "mesh",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"704ff8736f50176dd1be": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body walking past loading bay",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"73c7694aa41e2f964266": {
+"readings": [
+{
+"activity": "lying",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap sprawled on the floor, not moving, loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"752f5047bc1a8cff0ce8": "On Fri 18 Dec, 4 incidents (Person climbing over at north fence, 23:50; Hot spot at chemical store, 02:19; White Tata truck unloading at loading bay, 21:43) in 443 looks, 2 unclear sightings left for a person, longest unseen 20\u202fmin at main gate.",
+"7674741ca7483a9c80e7": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"77e5600f8534bbca0f7b": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "mutt",
+"make": null,
+"quote": "stray mutt nosing around north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"7a25dbd5797c0ce24a0c": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": "dark",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at chemical store",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"7d59afa6ba28e3be135a": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "Individual straddling the top rail",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "vehicle",
+"make": null,
+"quote": "parking",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"7db8ff141ce0a0e2669a": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "glow and haze",
+"make": null,
+"quote": "Glow and haze at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"7e1ae05f48adcc3b526c": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting past north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"81950451675e89fb3918": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "barrier",
+"make": null,
+"quote": "Cannot tell if the barrier is shut at east fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"827ca445a786c4147e77": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"846027458a7011892373": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "individual severing chain link using a pair of croppers",
+"role": null,
+"tools": [
+"croppers"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"84bbbd4ea75f8ef130db": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"864e2b45e7679e17b284": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "glow and haze",
+"make": null,
+"quote": "Glow and haze",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"8774da83b05113586b4b": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping in the wind at main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"878d0e8ce3e86e7f925f": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": "grey jumper",
+"kind": "person",
+"label": "man",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "main gate",
+"make": null,
+"quote": "main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"8c3aa53123cc7e69461b": {
+"readings": [],
+"unknown": []
+},
+"8f577fb7760c80b93715": {
+"readings": [],
+"unknown": []
+},
+"901f902fee5f756af16d": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"909060410a75c6766547": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"9386a265a00498a20d18": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "person",
+"make": null,
+"quote": "One warm upright body",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"941ebaca9f39f600530c": {
+"readings": [
+{
+"activity": "lying",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "chap sprawled on the floor, not moving, north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"964fc7859ba6be726e37": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": null,
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"97aecb0377583ce09ecf": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"97d4be13e1d71d038cc2": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "boxy vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"9937f7c51800a2ebf1ff": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"9a45422e86d2cd356d7b": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at garage",
+"role": null,
+"tools": [
+"snips"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"9d0c4d6471ed8e19cad4": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": "dark",
+"kind": "unclear",
+"label": "patch",
+"make": null,
+"quote": "Odd patch of dark near north fence, might be nothing",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"9e4cb2556061b93a870e": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "figure",
+"make": null,
+"quote": "Murky figure, east fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"9f63a102892c03c7298b": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting past east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"a02339f4f3a1c64e809c": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at east fence",
+"role": null,
+"tools": [
+"snips"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"a119054fd75886918966": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier at chemical store",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"a4b707453f28800a1f21": {
+"readings": [],
+"unknown": []
+},
+"a4c53e80a919d9fcbff5": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body right at garage",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"a618ed9288c6661356c6": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"a6abf7571d106324635d": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap jimmying the lock at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"a74ae29f1253bd9c864d": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap jimmying the lock at loading bay",
+"role": null,
+"tools": [
+"lock"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"a74fcbd4650869f7fb13": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": "gloves",
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap in gloves jimmying the lock",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "lock",
+"make": null,
+"quote": "lock",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"a785d84735473494e0ff": {
+"readings": [
+{
+"activity": "parked",
+"clothing": null,
+"colour": null,
+"kind": "vehicle",
+"label": "vehicle",
+"make": null,
+"quote": "Boxy vehicle with lights off by north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"a8ee250fb8154ce37a50": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": null,
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"aabdcf5a2e55edf03b04": {
+"readings": [],
+"unknown": []
+},
+"ab8048044556651f3de2": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body right at north fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"ab895ec857cc7c8487ae": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": "dark",
+"kind": "unclear",
+"label": "patch",
+"make": null,
+"quote": "Odd patch of dark near main gate, might be nothing",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"ac139366f212b310c98f": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting past parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"af7d8d45a6408909a66e": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body right at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"af7f05f5b2a7ec0952af": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap in gloves jimmying the lock at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"b03ede0b597744e4b4e5": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"b17e3a67ed0acc705c13": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"bb73497781d4c6639494": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "individual",
+"make": null,
+"quote": "Individual straddling the top rail, north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"bc894a3341b4f984a03f": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "smoke",
+"make": null,
+"quote": "Mild lukewarm haze",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"c00723fb8ed8ce6a92df": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap jimmying the lock at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"c2242e886a3bc7412e33": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": "navy anorak",
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at chemical store",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"c3694e19cf078a90c5c0": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": "orange",
+"kind": "fire",
+"label": "fumes",
+"make": null,
+"quote": "thick fumes and flickering orange light at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"c645a6336b747fec0c7e": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": "navy anorak",
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"c7f4cfc984f00d4af4b7": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap in gloves jimmying the lock at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"c89b29734d9b87b72e54": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "haze",
+"make": null,
+"quote": "Mild lukewarm haze at main gate, not spreading",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "main gate",
+"make": null,
+"quote": "main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"ca97d759fcc73fa0360b": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": "dark",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"ccb8f663e0e8f2ec5e34": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "fire",
+"label": "hot spot",
+"make": null,
+"quote": "Intense hot spot spreading at east fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"ce63387bfcff45ad93b5": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "mutt",
+"make": null,
+"quote": "stray mutt",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"cfe8a7cc8d9d356f1223": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": "grey jumper",
+"colour": "grey",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters at east fence",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"d43210e9e4b75574764e": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "barrier",
+"make": null,
+"quote": "Cannot tell if the barrier is shut at north fence",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"d77f23b5b8a2768251cb": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "adult",
+"make": null,
+"quote": "adult",
+"role": null,
+"tools": [],
+"vague": false
+},
+{
+"activity": "open",
+"clothing": null,
+"colour": null,
+"kind": "gate",
+"label": "main gate",
+"make": null,
+"quote": "main gate",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"d98958d10e7360e54901": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap jimmying the lock at garage",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"d990070124f81567b818": {
+"readings": [],
+"unknown": []
+},
+"da6fe2b7dc6fd7b9f211": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "barrier",
+"make": null,
+"quote": "Cannot tell if the barrier is shut at loading bay",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"dba3b3d21fe5dc0e8970": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": "gloves",
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap in gloves jimmying the lock",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"dfac6ace1be2cec0586d": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": "grey jumper",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a grey jumper snipping the mesh with cutters",
+"role": null,
+"tools": [
+"cutters"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"e15a08360780e0c3b99f": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "person",
+"make": null,
+"quote": "One warm upright body at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"e32eb472c3a4c0eded0a": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad scaling the barrier at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"e4b23638633723eb7091": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": "dark",
+"kind": "unclear",
+"label": "patch",
+"make": null,
+"quote": "Odd patch of dark near loading bay, might be nothing",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"e5f91de76e4fa3c549b7": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"e8490176f76f47f21346": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "unclear",
+"label": "barrier",
+"make": null,
+"quote": "Cannot tell if the barrier is shut at main gate",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"e98689a8eb16989dc24f": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"eccfb256b8c0673bd2d1": {
+"readings": [
+{
+"activity": "standing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "upright body",
+"make": null,
+"quote": "One warm upright body",
+"role": null,
+"tools": [],
+"vague": true
+}
+],
+"unknown": []
+},
+"f08723944e1cf5af429d": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": "navy anorak",
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"f13cd8349f124107024c": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": "dark",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"f1f01ad151a175fd1fee": {
+"readings": [],
+"unknown": []
+},
+"f256d0a869daca5ab579": {
+"readings": [
+{
+"activity": "cutting",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke snipping the mesh at chemical store",
+"role": null,
+"tools": [
+"snips"
+],
+"vague": false
+}
+],
+"unknown": []
+},
+"f2ef9c0ac6d52484b26c": {
+"readings": [
+{
+"activity": "climbing",
+"clothing": null,
+"colour": "dark top",
+"kind": "person",
+"label": "lad",
+"make": null,
+"quote": "Lad in dark top scaling the barrier at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"f3105713afdb8cda39c9": {
+"readings": [
+{
+"activity": "forcing",
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "chap",
+"make": null,
+"quote": "Chap jimmying the lock at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"f3d48322958a2a04008e": {
+"readings": [
+{
+"activity": "loitering",
+"clothing": "navy anorak",
+"colour": "navy",
+"kind": "person",
+"label": "bloke",
+"make": null,
+"quote": "Bloke in a navy anorak hanging about at north fence",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"f41ed4735852f4975dd0": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "object",
+"label": "plastic cover",
+"make": null,
+"quote": "Loose plastic cover flapping in the wind at parking",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"fb7d2fc1ced971de4113": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "adult",
+"make": null,
+"quote": "Heat signature of an adult",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"fe09cab57c7783ad0903": {
+"readings": [
+{
+"activity": null,
+"clothing": null,
+"colour": null,
+"kind": "person",
+"label": "adult",
+"make": null,
+"quote": "adult",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"fe1002673ed2e78be872": {
+"readings": [
+{
+"activity": "walking",
+"clothing": null,
+"colour": null,
+"kind": "animal",
+"label": "pup",
+"make": null,
+"quote": "A pup trotting past loading bay",
+"role": null,
+"tools": [],
+"vague": false
+}
+],
+"unknown": []
+},
+"fe1ceba452a7d5588737": "Thu 17 Dec: 3 incidents \u2013 cutting through at east fence 01:07; forcing entry at chemical store 01:35; lying on ground at loading bay 03:40 \u2013 in 468 looks, 0 unclear sightings left for a person, longest unseen time 16 min at main gate.",
+"ff073c88494c1f6dd770": {
+"readings": [],
+"unknown": []
+}
+}

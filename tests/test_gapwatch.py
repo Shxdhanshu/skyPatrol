@@ -342,3 +342,54 @@ def test_approval_is_recorded(client):
     act = client.post("/api/run", json={}).json()["actions"][0]["id"]
     got = client.post("/api/run", json={"decisions": {act: "approved"}}).json()
     assert next(a for a in got["actions"] if a["id"] == act)["status"] == "approved"
+
+
+# ---- SkyPatrol upgrades -----------------------------------------------------------------------
+def test_cache_matches_case_insensitively(tmp_path):
+    p = tmp_path / "cache.json"
+    c = Cache(p)
+    c.put("read", "Bloke snipping the mesh", {"readings": [], "unknown": []})
+    assert c.get("read", "bloke snipping the mesh") is not None
+
+
+def test_guard_normalizes_llm_attribute_slips():
+    raw = json.dumps({"readings": [{"kind": "person", "colour": "grey jumper", "activity": "cutting",
+                                    "tools": ["lock", "bolt cutters"], "quote": "grey jumper cutting lock with bolt cutters"}]})
+    got = guard.frame_reading(raw, "grey jumper cutting lock with bolt cutters", read_offline("unclear shape"))
+    assert got is not None
+    r = got.readings[0]
+    assert r.colour == "grey" and r.clothing == "jumper" and r.tools == ["bolt cutters"]
+
+
+def test_fts_search_endpoint(client):
+    res = client.get("/api/search", params={"q": "gate"})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["results"] and all("gate" in x["text"].lower() for x in body["results"])
+
+
+def test_operator_verdict_respects_safety_floor(client):
+    run_data = client.post("/api/run", json={}).json()
+    critical = next(i for i in run_data["incidents"] if i["severity"] == "critical")
+    mutable = next((i for i in run_data["incidents"] if i.get("can_mute")), None)
+    verdicts = {critical["id"]: "false_alarm"}
+    if mutable:
+        verdicts[mutable["id"]] = "false_alarm"
+    after = client.post("/api/run", json={"verdicts": verdicts}).json()
+    crit_after = next(i for i in after["incidents"] if i["id"] == critical["id"])
+    assert crit_after["verdict"] == "false_alarm_kept_active"
+    if mutable:
+        mut_after = next(i for i in after["incidents"] if i["id"] == mutable["id"])
+        assert mut_after["verdict"] == "false_alarm"
+
+
+def test_client_sanitizes_secret_in_error():
+    secret = "SUPER_SECRET_TOKEN_12345"
+
+    def handler(_req):
+        return httpx.Response(401, json={"error": {"message": f"Invalid key {secret}"}})
+
+    c = Client(env={"GEMINI_API_KEY": secret}, transport=httpx.MockTransport(handler), pause=0)
+    with pytest.raises(LLMUnavailable) as exc:
+        c.ask([{"role": "user", "content": "hi"}], "test")
+    assert secret not in str(exc.value) and "HTTP 401" in str(exc.value)

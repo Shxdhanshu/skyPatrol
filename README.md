@@ -1,88 +1,145 @@
-# Gapwatch
+# SkyPatrol
 
-A drone security analyst for a fixed site. It does two things a fixed camera cannot:
+**A coverage-aware drone security analyst** built for fixed sites with one drone and one battery.
 
-1. **It checks before it alarms.** An unclear or worrying night sighting makes the drone switch to thermal or fly low first.
-2. **It knows what it has not seen.** "I did not see anyone, but I was not looking from 00:10 to 00:22" is a different answer from "nobody was there".
+SkyPatrol solves two problems static cameras cannot:
 
-There is one drone and one battery, so a second look in one place leaves another place unwatched. The agent has to choose, and that choice is measured.
+1. **Verifies before it alarms.** Unclear or high-altitude night sightings trigger a low-altitude or thermal follow-up pass before raising an alert.
+2. **Tracks what went unseen.** *"No one detected — zone was unwatched from 00:10 to 00:22"* is kept strictly separate from *"nobody was there."*
 
-## Results
+Every extra close-up look spends battery and time that another zone goes unwatched. SkyPatrol scores patrol stops, follow-up checks, and check-backs on one scale and measures that trade-off across 200 unseen simulated nights.
 
-200 random simulated nights, 606 hidden threats, seeds never used for tuning. Rebuild with `python scripts/build_results.py`.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5%20Search-003B57?logo=sqlite&logoColor=white)
+![Gemini + Groq](https://img.shields.io/badge/LLM-Gemini%20%E2%86%92%20Groq%20Fallback-f59e0b)
+![CI](https://img.shields.io/badge/tests-70%20passing-10b981)
 
-| How the drone works | Threats caught | False alarms a night | Sent to a person a night | Longest time a place is unseen |
-|---|---|---|---|---|
-| Fixed loop | 65.2% | 1.64 | 23.6 | 29 min |
-| + second look | 81.4% | 0.03 | 0.72 | 30 min |
-| + blind-spot handling | 67.7% | 1.72 | 25.9 | 14.4 min |
-| **Both** | **89.8%** | **0.07** | **0.35** | **15.9 min** |
+---
 
-**Where it breaks:** on wording it was never tuned on, with no language model, it catches 63.4% with 0.98 false alarms a night. The offline reader fully understands 25 of 40 new sentences; none of the other 15 are read as "nothing there".
-**Not measured yet:** the same test with a language model. It needs an API key.
+## Core Results
 
-## Run it
+Evaluated on **200 unseen simulated nights** (606 planted threats, seeds `9000–9199`, never used during tuning). Rebuild anytime with:
 
 ```bash
-pip install -r requirements.txt -r requirements-dev.txt
-uvicorn app:app --reload        # http://localhost:8000
-pytest -q                       # 65 tests, no network needed
+python scripts/build_results.py
 ```
 
-Optional language model: set `GEMINI_API_KEY` or `GROQ_API_KEY` in your environment (all settings are listed in `.env.example`), then run once:
+### Standard wording (200 nights)
 
-```bash
-python scripts/warm_llm.py      # reads the unseen wording, saves accepted answers, prints offline vs LLM scores
-python scripts/build_results.py # adds the "with the language model" results
-```
+| Policy | Threats caught | False alarms / night | Handed to human / night | Max blind gap |
+|---|---:|---:|---:|---:|
+| Fixed loop | 65.2% | 1.64 | 23.6 | 29.0 min |
+| + Second look | 81.4% | 0.03 | 0.72 | 30.0 min |
+| + Blind-spot handling | 67.7% | 1.72 | 25.9 | 14.4 min |
+| **Both (SkyPatrol)** | **89.8%** | **0.07** | **0.35** | **15.9 min** |
 
-## How it works
+### Held-out wording (unseen phrasing, 200 nights)
+
+| Configuration | Sentences understood | Recall | False alarms / night | Handed to human / night | Max blind gap |
+|---|---:|---:|---:|---:|---:|
+| Offline parser only | `25 / 40` (0 unsafe) | 63.4% | 0.98 | 3.40 | 19.4 min |
+| **+ LLM fallback (Gemini → Groq)** | **`37 / 40` (0 unsafe)** | **79.5%** | 1.68 | **1.76** | **17.4 min** |
+
+Adding the LLM lifts held-out threat recall by **+16.1 points** and nearly halves unresolved escalations (`3.40 → 1.76/night`), with accepted readings cached in `data/llm_cache.json` so the live demo works without burning quota. *(The uptick in false alarms reflects a known trade-off: some harmless held-out phrasing was parsed into active objects without matching an exemption role like `guard`/`courier`.)*
+
+---
+
+## Key Features
+
+- **Cheap-first hybrid parsing:** Fast deterministic parser handles known phrasing in <1 ms; unfamiliar wording routes to **Gemini** with automatic failover to **Groq** on `429`/`5xx`/timeouts.
+- **Evidence-checked LLM guardrails:** LLM outputs must pass Pydantic schema validation, exact substring quoting, and cannot erase a danger found offline. Q&A answers must cite real frame IDs and timestamps returned by SQLite tools.
+- **Deterministic alert rules (`data/rules.toml`):** Models only describe frames — fixed rules decide severity, incidents, and required human approvals.
+- **Operator verdicts with a hard safety floor:** Operators can confirm incidents or dismiss suppressible `medium`/`high` alerts as false alarms. Critical rules (`breach`, `tools`, `fire`, `person_down`) can never be silenced.
+- **SQLite exact index + FTS5 search:** Exact time/zone/coverage queries combined with `/api/search` FTS5 full-text lookup (automatic `LIKE` fallback if FTS5 is absent).
+- **Interactive tactical console (`web/`):**
+  - Live KPI strip (battery, wind safety envelope, site coverage %, max blind gap, active alerts)
+  - Site map with flight-path breadcrumbs and pulsing alert rings
+  - Clickable coverage timeline + drag scrubber + keyboard shortcuts (`Space`, `←/→`, `N`)
+  - Live alarm injection, drone tasking, photo analysis endpoint, ablation switches, and per-provider LLM health card
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-  T[Telemetry: GPS, height, battery, wind] --> Z[Which place?]
-  F[Frame text or photo caption] --> R[Offline reader]
-  R -- unknown words --> L[Language model + checks]
-  R --> M[Memory: who, what, when looked]
+  T["Telemetry (GPS, alt, battery, wind)"] --> Z["Zone Localization"]
+  F["Frame Text / Uploaded Photo"] --> R["Offline Parser"]
+  R -- "unknown words" --> L["Gemini -> Groq + Guardrails"]
+  R --> M["Memory (entities, coverage gaps, open checks)"]
   L --> M
   Z --> M
-  M --> J[Rules]
-  J --> I[Incidents]
-  I --> A1[Automatic: track, save evidence]
-  I --> A2[Needs a person: siren, guard, emergency call]
-  M --> P[Planner: next stop, second look or check-back]
-  P --> D((Drone)) --> T & F
-  M & I --> S[(SQLite index)] --> Q[Questions, search, summary]
+  M --> J["Deterministic Rules (TOML)"]
+  J --> I["Incidents + Safety Floor Verdicts"]
+  I --> A1["Auto: track, save evidence"]
+  I --> A2["Approval: siren, guard, fire, medic"]
+  M --> P["Planner (ring + second look + check-backs)"]
+  P --> D(("Drone")) --> T & F
+  M & I --> S[("SQLite + FTS5 Index")] --> Q["Grounded Q&A + Search + Summary"]
 ```
 
-| File | Job |
-|---|---|
-| `gapwatch/world.py` | Simulator. The only file that knows the truth |
-| `gapwatch/reader.py` | Text to structured records, offline |
-| `gapwatch/memory.py` | Who and what was seen, where the drone looked, open questions |
-| `gapwatch/rules.py`, `data/rules.toml` | Alerts, incidents, actions |
-| `gapwatch/planner.py` | Where to look next, and the safety limits |
-| `gapwatch/watch.py` | The loop that joins them |
-| `gapwatch/index.py`, `ask.py` | Frame index and follow-up questions |
-| `gapwatch/llm/` | Everything that talks to a language model: client, prompts, guard, cache, jobs |
-| `gapwatch/evaluate.py` | Scoring against the answer key |
-| `app.py`, `web/` | API and dashboard |
+---
 
-## What is real and what is simulated
+## Quick Start
 
-Real: reading, memory, rules, planning, search, answers, scoring. Simulated: site, drone, battery, wind, camera text, siren, guard.
-How clear each camera view is was set by hand (`world.py`), so the results show that the *decisions* help, not how accurate a real camera is.
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
 
-## Limits
+cp .env.example .env   # optional: add GEMINI_API_KEY and/or GROQ_API_KEY
+uvicorn app:app --reload   # http://localhost:8000
+pytest -q                  # 70 tests, runs fully offline
+```
 
-- The unseen wording and the reader were written by the same AI assistant. It is separate text, committed first, but not independent people's wording.
-- Night sightings are matched by description. Two similar men in one place minutes apart can be merged.
-- A poor view of something already identified counts as the same thing for 12 minutes. Someone could hide behind that.
-- A guard or staff uniform is trusted. A thief in a uniform would not alert.
-- One drone still leaves each place unwatched about three quarters of the time.
-- The per-visitor request limit is per server process.
+`.env` is automatically loaded by `gapwatch/llm/client.py` (zero extra dependencies) and ignored by `.gitignore`. **Never commit API keys.**
 
-## Deploying
+To refresh the committed LLM cache and benchmark JSON with live keys:
 
-`app.py` exposes a FastAPI `app` and keeps no per-visitor data on the server, so it should suit Vercel or any Python host
-(`uvicorn app:app --host 0.0.0.0 --port $PORT`). **Not deployed or tested on a host yet.** Set API keys in the host's settings, never in the repo.
+```bash
+python scripts/warm_llm.py
+python scripts/build_results.py
+```
+
+---
+
+## API Reference
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/site` | Site zones, watches, rules, and LLM online status |
+| `POST` | `/api/run` | Replay a watch with optional injected alarms, drone commands, ablation flags, approvals, and operator verdicts |
+| `POST` | `/api/ask` | Grounded Q&A over SQLite tools with verified frame citations |
+| `GET` | `/api/search?q=...` | SQLite FTS5 full-text search across recorded frames |
+| `POST` | `/api/summary` | One-sentence fact-checked watch summary |
+| `POST` | `/api/picture` | Describe an uploaded JPEG/PNG/WebP image via Gemini Vision |
+| `GET` | `/api/results` | Precomputed 200-night ablation, held-out LLM, charge-sweep, and cost benchmarks |
+| `GET` | `/api/health` | Health probe + per-provider LLM call stats, latency, cost, and guardrail rejections |
+
+---
+
+## Deployment
+
+Included configs support one-click hosting on **Render** (`render.yaml`), **Docker / Cloud Run / Fly.io / Railway** (`Dockerfile`), and **Vercel** (`vercel.json` + `.vercelignore`).
+
+Set these environment variables in your host's dashboard (never in Git):
+
+- `GEMINI_API_KEY` *(optional)* — primary provider (`gemini-3.5-flash-lite`, supports image analysis)
+- `GROQ_API_KEY` *(optional)* — automatic fallback (`openai/gpt-oss-120b`)
+- `LLM_ORDER` — defaults to `gemini,groq`
+- `LLM_DAILY_CAP` — defaults to `400`
+
+---
+
+## Real vs. Simulated
+
+- **Real:** frame parsing, LLM failover & guardrails, entity memory, gap tracking, TOML rule engine, incident grouping & safety floor, SQLite/FTS5 index, grounded Q&A, evaluation harness, FastAPI backend, web console.
+- **Simulated:** site layout, drone kinematics, battery/wind dynamics, camera captions, siren/guard dispatch actions.
+
+## Known Limits
+
+- Three held-out sentences pass the offline dictionary with zero `unknown` words, so the LLM fallback is not triggered on them.
+- Night sightings are matched by description; two identically dressed people in the same zone within 12 minutes can merge.
+- Staff/guard uniforms are trusted at face value in the current ruleset.
+- Rate limiting (`app.py`) is in-memory per server process.

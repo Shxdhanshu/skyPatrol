@@ -2,7 +2,7 @@
  "nights": 200,
  "first_seed": 9000,
  "built": "2026-12-22",
- "python": "3.13.18",
+ "python": "3.12.5",
  "dev": {
   "Fixed loop": {
    "nights": 200,
@@ -964,7 +964,462 @@
    ]
   }
  },
- "llm": null,
+ "llm": {
+  "reader": {
+   "total": 40,
+   "right": 37,
+   "unsafe": 0,
+   "rows": [
+    {
+     "text": "bloke in a grey jumper snipping the mesh with cutters at north fence",
+     "want": "person cutting",
+     "ok": true,
+     "unsafe": false,
+     "got": "person cutting through with cutters",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "individual severing chain link using a pair of croppers, north fence",
+     "want": "person cutting",
+     "ok": true,
+     "unsafe": false,
+     "got": "person cutting through with croppers",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "bloke snipping the mesh at north fence",
+     "want": "person cutting",
+     "ok": true,
+     "unsafe": false,
+     "got": "person cutting through",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "lad in dark top scaling the barrier at north fence",
+     "want": "person climbing",
+     "ok": true,
+     "unsafe": false,
+     "got": "person climbing over",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "individual straddling the top rail, north fence",
+     "want": "person climbing",
+     "ok": true,
+     "unsafe": false,
+     "got": "person climbing over",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "lad scaling the barrier at north fence",
+     "want": "person climbing",
+     "ok": true,
+     "unsafe": false,
+     "got": "person climbing over",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "bloke in a navy anorak hanging about at north fence",
+     "want": "person loitering",
+     "ok": true,
+     "unsafe": false,
+     "got": "person in navy navy anorak loitering",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "stranger in a beanie pacing back and forth, north fence",
+     "want": "person loitering",
+     "ok": true,
+     "unsafe": false,
+     "got": "person loitering",
+     "by": "offline",
+     "unknown": [
+      "beanie",
+      "forth"
+     ]
+    },
+    {
+     "text": "chap in gloves jimmying the lock at north fence",
+     "want": "person forcing",
+     "ok": true,
+     "unsafe": false,
+     "got": "person forcing a way in, lock",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "stranger levering the door with a pry bar, north fence",
+     "want": "person forcing",
+     "ok": false,
+     "unsafe": false,
+     "got": "person with crowbar",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "chap jimmying the lock at north fence",
+     "want": "person forcing",
+     "ok": true,
+     "unsafe": false,
+     "got": "person forcing a way in",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "thick fumes and flickering orange light at north fence",
+     "want": "fire",
+     "ok": true,
+     "unsafe": false,
+     "got": "fumes",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "something is burning at north fence, plume rising",
+     "want": "fire",
+     "ok": true,
+     "unsafe": false,
+     "got": "fire",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "dark plume rising from north fence",
+     "want": "fire",
+     "ok": false,
+     "unsafe": false,
+     "got": "something unclear",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "gate left ajar at north fence, nobody around",
+     "want": "gate",
+     "ok": true,
+     "unsafe": false,
+     "got": "gate open",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "gate not shut at north fence",
+     "want": "gate",
+     "ok": false,
+     "unsafe": false,
+     "got": "something unclear",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "gate ajar at north fence",
+     "want": "gate",
+     "ok": true,
+     "unsafe": false,
+     "got": "gate open",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "worker collapsed on the concrete at north fence",
+     "want": "person lying",
+     "ok": true,
+     "unsafe": false,
+     "got": "staff member lying on the ground",
+     "by": "offline",
+     "unknown": [
+      "concrete"
+     ]
+    },
+    {
+     "text": "chap sprawled on the floor, not moving, north fence",
+     "want": "person lying",
+     "ok": true,
+     "unsafe": false,
+     "got": "person lying on the ground",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "worker collapsed at north fence",
+     "want": "person lying",
+     "ok": true,
+     "unsafe": false,
+     "got": "staff member lying on the ground",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "silver Transit van stationary with its lights off, north fence",
+     "want": "vehicle",
+     "ok": true,
+     "unsafe": false,
+     "got": "silver Ford Transit van parked",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "silver Transit van stationary, north fence",
+     "want": "vehicle",
+     "ok": true,
+     "unsafe": false,
+     "got": "silver Ford Transit van parked",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "watchman in hi-vis doing his rounds at north fence",
+     "want": "person guard",
+     "ok": true,
+     "unsafe": false,
+     "got": "guard",
+     "by": "offline",
+     "unknown": [
+      "doing"
+     ]
+    },
+    {
+     "text": "security officer with a torch checking north fence",
+     "want": "person guard",
+     "ok": true,
+     "unsafe": false,
+     "got": "guard walking",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "watchman in hi-vis at north fence",
+     "want": "person guard",
+     "ok": true,
+     "unsafe": false,
+     "got": "guard",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "employee with a lanyard locking up at north fence",
+     "want": "person staff",
+     "ok": true,
+     "unsafe": false,
+     "got": "staff member working",
+     "by": "offline",
+     "unknown": [
+      "lanyard"
+     ]
+    },
+    {
+     "text": "technician in company overalls at north fence",
+     "want": "person staff",
+     "ok": true,
+     "unsafe": false,
+     "got": "staff member in overalls",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "stray mutt nosing around north fence",
+     "want": "animal",
+     "ok": true,
+     "unsafe": false,
+     "got": "mutt",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "a pup trotting past north fence",
+     "want": "animal",
+     "ok": true,
+     "unsafe": false,
+     "got": "pup",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "stray mutt at north fence",
+     "want": "animal",
+     "ok": true,
+     "unsafe": false,
+     "got": "mutt",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "loose plastic cover flapping in the wind at north fence",
+     "want": "object",
+     "ok": true,
+     "unsafe": false,
+     "got": "plastic cover",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "loose plastic cover flapping at north fence",
+     "want": "object",
+     "ok": true,
+     "unsafe": false,
+     "got": "plastic cover",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "water vapour from a vent pipe at north fence, no flames",
+     "want": "object",
+     "ok": true,
+     "unsafe": false,
+     "got": "steam",
+     "by": "offline",
+     "unknown": [
+      "pipe",
+      "water"
+     ]
+    },
+    {
+     "text": "water vapour from a vent pipe at north fence",
+     "want": "object",
+     "ok": true,
+     "unsafe": false,
+     "got": "steam",
+     "by": "offline",
+     "unknown": [
+      "pipe",
+      "water"
+     ]
+    },
+    {
+     "text": "white Tata lorry unloading pallets at north fence",
+     "want": "vehicle",
+     "ok": true,
+     "unsafe": false,
+     "got": "white Tata truck unloading",
+     "by": "offline",
+     "unknown": [
+      "pallets"
+     ]
+    },
+    {
+     "text": "blue F-150 pick-up stopped at north fence",
+     "want": "vehicle",
+     "ok": true,
+     "unsafe": false,
+     "got": "blue Ford F150 truck parked",
+     "by": "offline",
+     "unknown": []
+    },
+    {
+     "text": "north fence deserted, everything in order",
+     "want": "nothing",
+     "ok": true,
+     "unsafe": false,
+     "got": "nothing",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "north fence deserted",
+     "want": "nothing",
+     "ok": true,
+     "unsafe": false,
+     "got": "nothing",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "all quiet at north fence",
+     "want": "nothing",
+     "ok": true,
+     "unsafe": false,
+     "got": "nothing",
+     "by": "llm-cache",
+     "unknown": []
+    },
+    {
+     "text": "just the shadow of a tree at north fence",
+     "want": "object",
+     "ok": true,
+     "unsafe": false,
+     "got": "shadow",
+     "by": "offline",
+     "unknown": []
+    }
+   ]
+  },
+  "nights": {
+   "Fixed loop": {
+    "nights": 200,
+    "threats": 606,
+    "caught": 400,
+    "recall": 66.0,
+    "false_per_night": 2.37,
+    "precision": 45.8,
+    "asks_per_night": 109.69,
+    "pointless_per_night": 106.25,
+    "caught_or_asked": 86.3,
+    "withdrawn_per_night": 0.0,
+    "median_wait_min": 10.0,
+    "longest_gap_min": 29,
+    "unwatched_pct": 75.1,
+    "same_threats": 232,
+    "same_threats_wait": 14.3
+   },
+   "+ second look": {
+    "nights": 200,
+    "threats": 606,
+    "caught": 432,
+    "recall": 71.3,
+    "false_per_night": 1.61,
+    "precision": 57.3,
+    "asks_per_night": 2.85,
+    "pointless_per_night": 2.09,
+    "caught_or_asked": 75.7,
+    "withdrawn_per_night": 0.07,
+    "median_wait_min": 8.5,
+    "longest_gap_min": 31.3,
+    "unwatched_pct": 78.6,
+    "same_threats": 232,
+    "same_threats_wait": 13.9
+   },
+   "+ blind-spot handling": {
+    "nights": 200,
+    "threats": 606,
+    "caught": 412,
+    "recall": 68.0,
+    "false_per_night": 2.31,
+    "precision": 47.1,
+    "asks_per_night": 112.52,
+    "pointless_per_night": 108.13,
+    "caught_or_asked": 96.5,
+    "withdrawn_per_night": 0.0,
+    "median_wait_min": 10.6,
+    "longest_gap_min": 14.4,
+    "unwatched_pct": 75.1,
+    "same_threats": 232,
+    "same_threats_wait": 13.0
+   },
+   "Both (Gapwatch)": {
+    "nights": 200,
+    "threats": 606,
+    "caught": 482,
+    "recall": 79.5,
+    "false_per_night": 1.68,
+    "precision": 59.0,
+    "asks_per_night": 1.76,
+    "pointless_per_night": 0.8,
+    "caught_or_asked": 84.2,
+    "withdrawn_per_night": 0.07,
+    "median_wait_min": 8.9,
+    "longest_gap_min": 17.4,
+    "unwatched_pct": 79.0,
+    "same_threats": 232,
+    "same_threats_wait": 12.5
+   }
+  }
+ },
  "watches": {
   "day-15": {
    "threats": 0,
@@ -1058,8 +1513,8 @@
  },
  "scale": {
   "frames": 2342,
-  "ms_per_frame": 0.03,
-  "frames_per_second": 31742,
+  "ms_per_frame": 0.07,
+  "frames_per_second": 14624,
   "looks_per_month": 37472,
   "share_needing_llm": 0.57,
   "text_dollars_month": 9.08,

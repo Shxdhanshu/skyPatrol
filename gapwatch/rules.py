@@ -5,6 +5,7 @@ from gapwatch.site import ROOT, ZONES, clock, is_night
 
 RULES = tomllib.loads((ROOT / "data/rules.toml").read_text(encoding="utf-8"))["rule"]
 RANK = {"medium": 1, "high": 2, "critical": 3}
+NON_MUTABLE_RULES = {"breach", "tools", "fire", "person_down"}  # hard safety floor: operator verdicts cannot quiet these
 JOIN_MIN, RELATED_MIN = 30, 60
 ACTION_TEXT = {
     "track": "Kept the drone checking back on it", "record": "Saved the frames as evidence",
@@ -90,10 +91,13 @@ class RuleBook:
         if inc is None:
             related = [i["id"] for i in self.incidents if a["t"] - i["last"] <= RELATED_MIN * 60]
             inc = dict(id=f"{self.prefix}I{len(self.incidents) + 1}", zone=a["zone"], first=a["t"], last=a["t"], severity=a["severity"],
-                       title=a["title"], alerts=[], entities=[], related=related, done=[])
+                       title=a["title"], alerts=[], entities=[], related=related, done=[], verdict="open",
+                       can_mute=rule["id"] not in NON_MUTABLE_RULES and rule["severity"] != "critical")
             self.incidents.append(inc)
         elif RANK[a["severity"]] > RANK[inc["severity"]]:
             inc.update(severity=a["severity"], title=a["title"])
+        if rule["id"] in NON_MUTABLE_RULES or rule["severity"] == "critical":
+            inc["can_mute"] = False
         inc["alerts"].append(a["id"])
         inc["entities"] = sorted({*inc["entities"], a["entity"]})
         inc["last"] = a["t"]

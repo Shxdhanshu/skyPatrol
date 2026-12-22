@@ -22,6 +22,12 @@ class Index:
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        self.has_fts = False
+        try:
+            self.db.execute("create virtual table frames_fts using fts5(frame unindexed, watch unindexed, text)")
+            self.has_fts = True
+        except sqlite3.OperationalError:
+            self.has_fts = False
 
     def add(self, r):
         d, w = self.db, r["watch"]
@@ -32,6 +38,8 @@ class Index:
             x = s["telemetry"]
             d.execute("insert into frames values(?,?,?,?,?,?,?,?,?,?,?)",
                       (s["id"], w, s["t"], s["clock"], s["zone"], s["view"], s["text"], x["lat"], x["lon"], x["alt"], x["battery"]))
+            if self.has_fts:
+                d.execute("insert into frames_fts values(?,?,?)", (s["id"], w, s["text"]))
             d.executemany("insert into sightings values(?,?,?,?,?,?,?,?,?,?,?)",
                           [(s["id"], w, s["t"], s["zone"], q["kind"], q.get("label", ""), q.get("colour"), q.get("make"), q.get("activity"),
                             q.get("role"), q["says"]) for q in s["readings"]])
@@ -40,6 +48,37 @@ class Index:
                         a["incident"]) for a in r["alerts"]])
         d.commit()
         return self
+
+    def search_text(self, query, watch=None, limit=20):
+        """Fast full-text lookup using SQLite FTS5 when available, falling back to LIKE."""
+        tokens = [t for t in query.lower().split() if t.isalnum()]
+        if not tokens:
+            return []
+        if self.has_fts:
+            fts_q = " AND ".join(f'"{t}"*' for t in tokens[:6])
+            sql = "select f.id, f.watch, f.clock, f.zone, f.view, f.text from frames_fts idx join frames f on f.id = idx.frame where frames_fts match ?"
+            args = [fts_q]
+            if watch:
+                sql += " and f.watch = ?"
+                args.append(watch)
+            sql += " order by f.watch, f.t limit ?"
+            args.append(limit)
+            rows = self._rows(sql, args)
+        else:
+            sql = "select id, watch, clock, zone, view, text from frames where 1=1"
+            args = []
+            for t in tokens[:6]:
+                sql += " and lower(text) like ?"
+                args.append(f"%{t}%")
+            if watch:
+                sql += " and watch = ?"
+                args.append(watch)
+            sql += " order by watch, t limit ?"
+            args.append(limit)
+            rows = self._rows(sql, args)
+        for r in rows:
+            r["place"] = LABELS[r["zone"]]
+        return rows
 
     def _rows(self, sql, args):
         return [dict(x) for x in self.db.execute(sql, args)]
