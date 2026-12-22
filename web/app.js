@@ -28,54 +28,74 @@ async function load(seek) {
   } catch (e) { fail(e); } finally { document.body.style.cursor = ''; }
 }
 
-/* ---- site map with flight breadcrumb & alert pulse ---- */
-const shade = m => { const k = Math.min(m, 30) / 30, mix = (a, b) => Math.round(a + (b - a) * k); return `rgb(${mix(248,30)},${mix(250,41)},${mix(252,59)})`; };
+/* ---- tactical radar site map with sweep, trail, and lock-on rings ---- */
+const shade = m => {
+  const k = Math.min(m, 30) / 30;
+  const mix = (a, b) => Math.round(a + (b - a) * k);
+  return `rgb(${mix(20,10)},${mix(96,17)},${mix(124,30)})`;
+};
 const X = x => 260 + x * 1.12, Y = y => 205 - y * 1.0;
 function age(zone, t) { let last = run.start; for (const l of run.coverage[zone].looks) { if (l > t) break; last = l; } return (t - last) / 60; }
 function drawMap(s) {
   const at = s.zone && site.zones[s.zone] ? site.zones[s.zone] : {x:0, y:0};
-  const trail = run.steps.slice(Math.max(0, pos - 6), pos + 1).filter(p => p.zone && p.zone !== 'refused')
+  const trail = run.steps.slice(Math.max(0, pos - 7), pos + 1).filter(p => p.zone && p.zone !== 'refused')
     .map(p => site.zones[p.zone] ? `${X(site.zones[p.zone].x)},${Y(site.zones[p.zone].y)}` : `${X(0)},${Y(0)}`);
   const zones = Object.entries(site.zones).map(([id, z]) => {
-    const m = age(id, s.t), dark = m > 11;
+    const m = age(id, s.t), fresh = m < 8;
     const hot = run.alerts.filter(a => a.zone === id && a.t <= s.t && s.t - a.t < 1800 && !(a.withdrawn && s.t > a.t + 900)).at(-1);
-    const pulse = hot ? `<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="50" fill="none" stroke="#be123c" class="pulse"/>` : '';
-    return `<g>${pulse}<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="48" fill="${shade(m)}" stroke="${hot ? '#be123c' : '#334155'}" stroke-width="${hot ? 4.5 : 1.3}"/>
-      <text x="${X(z.x)}" y="${Y(z.y)-2}" text-anchor="middle" font-size="14.5" fill="${dark ? '#fff' : '#0f172a'}">${z.label}</text>
-      <text x="${X(z.x)}" y="${Y(z.y)+16}" text-anchor="middle" font-size="13" font-weight="500" fill="${dark ? '#e2e8f0' : '#475569'}">${m < 1 ? 'seen now' : Math.round(m) + 'm unseen'}</text></g>`;
+    const pulse = hot ? `<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="50" fill="none" stroke="#fb7185" class="pulse"/>` : '';
+    const stroke = hot ? '#fb7185' : fresh ? '#22d3ee' : 'rgba(148,163,184,.38)';
+    return `<g>${pulse}<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="47" fill="${shade(m)}" stroke="${stroke}" stroke-width="${hot ? 3.5 : fresh ? 2 : 1.1}"/>
+      <text x="${X(z.x)}" y="${Y(z.y)-2}" text-anchor="middle" font-size="13.5" fill="#f8fafc">${z.label}</text>
+      <text x="${X(z.x)}" y="${Y(z.y)+16}" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono,monospace" fill="${hot ? '#fecdd3' : fresh ? '#a5f3fc' : '#94a3b8'}">${m < 1 ? 'LIVE' : Math.round(m) + 'm gap'}</text></g>`;
   }).join('');
-  const r = s.view === 'low' ? 12 : s.view === 'thermal' ? 16 : 20;
-  $('#map').innerHTML = `<svg viewBox="0 0 520 415" role="img" aria-label="Site map, drone at ${esc(label(s.zone))}">
-    <path d="M${X(-170)} ${Y(-172)}H${X(222)}V${Y(172)}H${X(-170)}Z" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5"/>
-    ${trail.length > 1 ? `<polyline points="${trail.join(' ')}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" stroke-opacity=".85"/>` : ''}
-    <rect x="${X(0)-26}" y="${Y(0)-16}" width="52" height="32" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-    <text x="${X(0)}" y="${Y(0)+5}" text-anchor="middle" font-size="13" fill="#0f172a">Dock</text>
+  const r = s.view === 'low' ? 14 : s.view === 'thermal' ? 20 : 26;
+  $('#map').innerHTML = `<svg viewBox="0 0 520 415" role="img" aria-label="Tactical site radar, drone at ${esc(label(s.zone))}">
+    <defs>
+      <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#22d3ee" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g stroke="rgba(34,211,238,.11)" fill="none" stroke-width="1">
+      <circle cx="260" cy="205" r="78"/><circle cx="260" cy="205" r="150"/><circle cx="260" cy="205" r="222"/>
+      <line x1="260" y1="8" x2="260" y2="402"/><line x1="20" y1="205" x2="500" y2="205"/>
+    </g>
+    <path class="radar-sweep" d="M260,205 L260,18 A187,187 0 0,1 395,75 Z" fill="url(#sweepGrad)"/>
+    <path d="M${X(-170)} ${Y(-172)}H${X(222)}V${Y(172)}H${X(-170)}Z" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="1.3" stroke-dasharray="6 5"/>
+    ${trail.length > 1 ? `<polyline points="${trail.join(' ')}" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="5 5" stroke-opacity=".85"/>` : ''}
+    <rect x="${X(0)-28}" y="${Y(0)-16}" width="56" height="32" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-opacity=".65" stroke-width="1.5"/>
+    <text x="${X(0)}" y="${Y(0)+5}" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono,monospace" fill="#22d3ee">DOCK</text>
     ${zones}
     <g id="drone" style="transform:translate(${X(at.x)}px,${Y(at.y) + (s.zone && s.zone !== 'dock' ? 32 : -28)}px)">
-      <circle r="${r}" fill="#f59e0b" fill-opacity=".35"/>
-      <path d="M-9 -9L9 9M9 -9L-9 9" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
-      <circle r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+      <circle r="${r}" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-opacity=".65" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="M-9 -9L9 9M9 -9L-9 9" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle r="5" fill="#22d3ee" stroke="#080d16" stroke-width="2"/>
     </g></svg>`;
 }
 
 /* ---- coverage ribbon ---- */
-const RW = 1380, RL = 124, RH = 24;
+const RW = 1380, RL = 126, RH = 25;
 const rx = t => RL + (t - run.start) / (run.end - run.start) * (RW - RL);
 function drawRibbon() {
-  const ids = Object.keys(site.zones), h = ids.length * RH + 26, col = {critical:'#fb7185', high:'#fb923c', medium:'#bef264'};
+  const ids = Object.keys(site.zones), h = ids.length * RH + 28;
+  const col = {critical:'#fb7185', high:'#fb923c', medium:'#a3e635'};
   let g = '';
   ids.forEach((z, i) => {
-    g += `<text x="0" y="${i*RH+17}" fill="#0f172a">${label(z)}</text><rect x="${RL}" y="${i*RH+2}" width="${RW-RL}" height="${RH-4}" rx="3" fill="#1e293b"/>`;
-    for (const t of run.coverage[z].looks) g += `<rect x="${rx(t)}" y="${i*RH+2}" width="${Math.max(2, rx(t+120)-rx(t))}" height="${RH-4}" fill="#f8fafc"/>`;
+    g += `<text x="0" y="${i*RH+17}" fill="#cbd5e1">${label(z)}</text>
+          <rect x="${RL}" y="${i*RH+3}" width="${RW-RL}" height="${RH-6}" rx="3" fill="#0a1220" stroke="rgba(148,163,184,.12)"/>`;
+    for (const t of run.coverage[z].looks) {
+      g += `<rect x="${rx(t)}" y="${i*RH+3}" width="${Math.max(2.5, rx(t+120)-rx(t))}" height="${RH-6}" rx="1.5" fill="#22d3ee" fill-opacity=".85"/>`;
+    }
   });
   for (const a of run.alerts) {
     const y = ids.indexOf(a.zone) * RH + RH/2;
-    g += `<circle cx="${rx(a.t)}" cy="${y}" r="6.5" fill="${a.withdrawn ? '#94a3b8' : col[a.severity]}" stroke="#0f172a" stroke-width="2"><title>${esc(a.title)}${a.withdrawn ? ' (withdrawn)' : ''}</title></circle>`;
+    g += `<circle cx="${rx(a.t)}" cy="${y}" r="6.5" fill="${a.withdrawn ? '#64748b' : col[a.severity]}" stroke="#070b13" stroke-width="2"><title>${esc(a.title)}${a.withdrawn ? ' (withdrawn)' : ''}</title></circle>`;
   }
   for (let t = Math.ceil(run.start/3600)*3600; t <= run.end; t += 3600) {
-    g += `<text x="${rx(t)}" y="${h-6}" text-anchor="${t === run.end ? 'end' : t === run.start ? 'start' : 'middle'}" fill="#475569">${hm(t)}</text>`;
+    g += `<text x="${rx(t)}" y="${h-6}" text-anchor="${t === run.end ? 'end' : t === run.start ? 'start' : 'middle'}" fill="#8b9bb4">${hm(t)}</text>`;
   }
-  $('#ribbon').innerHTML = `<svg viewBox="0 0 ${RW} ${h}" role="img" aria-label="Coverage timeline">${g}<rect id="head" y="0" width="3" height="${ids.length*RH}" fill="#f59e0b" stroke="#0f172a" stroke-width=".7"/></svg>`;
+  $('#ribbon').innerHTML = `<svg viewBox="0 0 ${RW} ${h}" role="img" aria-label="Coverage timeline">${g}<rect id="head" y="0" width="3" height="${ids.length*RH}" rx="1.5" fill="#fbbf24" stroke="#070b13" stroke-width=".6"/></svg>`;
   $('#ribbon svg').onclick = e => {
     const b = e.currentTarget.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * RW;
     seek(run.start + Math.max(0, x - RL) / (RW - RL) * (run.end - run.start));
@@ -83,18 +103,20 @@ function drawRibbon() {
 }
 function seek(t) { stop(); const i = run.steps.findIndex(s => s.t >= t); pos = i < 0 ? run.steps.length - 1 : i; draw(); }
 
-/* ---- KPI strip + active step ---- */
+/* ---- KPI strip + active camera step ---- */
 function drawKPIs(s) {
   const x = s.telemetry, bat = Math.round(x.battery);
   $('#kpi-bat').textContent = `${bat}%`;
   $('#kpi-bat-fill').style.width = `${bat}%`;
-  $('#kpi-bat-fill').style.background = bat < 25 ? '#be123c' : bat < 50 ? '#f59e0b' : '#10b981';
+  $('#kpi-bat-fill').style.background = bat < 25 ? '#fb7185' : bat < 50 ? '#fbbf24' : '#34d399';
   $('#kpi-wind').textContent = `${x.wind} m/s`;
-  $('#kpi-wind-note').textContent = x.wind > 15 ? 'Grounded (>15)' : x.wind > 12 ? 'No low flight' : 'Safe envelope';
+  $('#kpi-wind-note').textContent = x.wind > 15 ? 'Grounded (>15 m/s)' : x.wind > 12 ? 'Low flight blocked' : 'Safe envelope';
   const spanMin = (run.end - run.start) / 60, zs = Object.entries(run.coverage);
   const avgUnwatched = zs.reduce((sum, [, c]) => sum + c.unwatched_min, 0) / zs.length;
   const covPct = Math.max(0, Math.min(100, Math.round(100 - avgUnwatched / spanMin * 100)));
   $('#kpi-cov').textContent = `${covPct}%`;
+  const ring = $('#kpi-cov-ring');
+  if (ring) ring.style.strokeDashoffset = (119.4 * (1 - covPct / 100)).toFixed(1);
   const worst = zs.reduce((a, b) => b[1].longest_min > a[1].longest_min ? b : a);
   $('#kpi-gap').textContent = `${worst[1].longest_min} min`;
   $('#kpi-gap-zone').textContent = label(worst[0]);
@@ -113,14 +135,20 @@ function draw() {
   drawMap(s); drawKPIs(s);
   const x = s.telemetry;
   const understood = s.readings.map(r => esc(r.says) + (r.vague ? ' (uncertain)' : '')).join('; ') || (s.id ? 'nothing there' : '');
-  const srcLabel = s.source === 'offline' ? 'Offline parser' : s.source === 'llm-cache' ? 'LLM (cached)' : 'LLM (live)';
-  $('#camera').innerHTML = `<div class="top-meta"><span class="mode-tag">${VIEW[s.view]}</span><span>${esc(label(s.zone))}</span>${s.id ? `<span>Frame ${s.id}</span>` : ''}</div>
+  const srcLabel = s.source === 'offline' ? 'OFFLINE' : s.source === 'llm-cache' ? 'LLM CACHED' : 'LLM LIVE';
+  $('#camera').innerHTML = `<div class="top-meta">
+      <span class="mode-tag">${VIEW[s.view]}</span>
+      <span>${esc(label(s.zone))}</span>
+      ${s.id ? `<span>${s.id}</span>` : ''}
+      ${s.id ? '<span class="rec-dot"><i></i>REC</span>' : ''}
+    </div>
     <div class="txt">${esc(s.text)}</div>
-    <div class="meta"><span>Battery ${Math.round(x.battery)}%</span><span>Alt ${Math.round(x.alt)} m</span><span>Wind ${x.wind} m/s</span><span>${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span></div>
-    ${s.id ? `<div class="read"><span>Parsed: ${understood}</span><span class="src-tag ${s.source === 'offline' ? '' : 'llm'}">${srcLabel}</span></div>` : s.until ? `<div class="read"><span>Returning to patrol at ${hm(s.until)} — site unwatched until then.</span></div>` : ''}`;
+    <div class="meta"><span>BAT ${Math.round(x.battery)}%</span><span>ALT ${Math.round(x.alt)}m</span><span>WIND ${x.wind}m/s</span><span>${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span></div>
+    ${s.id ? `<div class="read"><span>Parsed: ${understood}</span><span class="src-tag ${s.source === 'offline' ? '' : 'llm'}">${srcLabel}</span></div>`
+      : s.until ? `<div class="read"><span>Returning to patrol at ${hm(s.until)} — site unwatched until then.</span></div>` : ''}`;
   const o = s.options || [];
   $('#why').innerHTML = s.why
-    ? `<h3>Decision Rationale</h3><p class="note">${esc(s.why)}.</p>` + (o.length ? `<table><tr><th>Candidate</th><th>Gap</th><th>Question</th><th>Flight</th><th>Score</th></tr>` +
+    ? `<h3>Decision Rationale</h3><p class="note">${esc(s.why)}.</p>` + (o.length ? `<table><tr><th>Candidate</th><th>Gap</th><th>Check</th><th>Flight</th><th>Score</th></tr>` +
       o.map(c => `<tr class="${c.zone === s.zone && c.view === s.view ? 'on' : ''}"><td>${esc(label(c.zone))}, ${VIEW[c.view].toLowerCase()}</td><td>${c.gap}</td><td>${c.answer}</td><td>${c.secs}s</td><td>${c.score}</td></tr>`).join('') + '</table>' : '')
     : '<h3>Charging in Dock</h3><p class="note">Drone is recharging before the next patrol leg.</p>';
   const lines = [];
@@ -136,7 +164,7 @@ function play() { if (timer) return stop(); if (pos >= run.steps.length - 1) pos
   timer = setInterval(() => { if (pos >= run.steps.length - 1) return stop(); pos++; draw(); }, +$('#speed').value); }
 function nextEvent() { stop(); const i = run.steps.findIndex((s, i) => i > pos && (s.alerts.length || s.log.some(l => /^Withdrew|^Not clear|^Handed/.test(l)))); pos = i > 0 ? i : 0; draw(); }
 
-/* ---- incidents + operator verdict safety floor ---- */
+/* ---- incidents + recommendations + safety floor ---- */
 const ref = id => `<button class="ref" data-frame="${id}">${id}</button>`;
 function drawIncidents() {
   const asks = run.questions.filter(q => q.status === 'unresolved');
@@ -146,16 +174,16 @@ function drawIncidents() {
   const muted = run.incidents.filter(i => i.verdict === 'false_alarm').length;
   const active = total - withdrawn - muted;
   $('#incidents').innerHTML = `<div class="stats-strip">
-    <span class="stat-chip">Total: ${total}</span><span class="stat-chip">Active: ${active}</span>
-    <span class="stat-chip">Confirmed: ${confirmed}</span><span class="stat-chip">Withdrawn: ${withdrawn}</span>
-    <span class="stat-chip">False alarm (muted): ${muted}</span></div>` +
+    <span class="stat-chip">Total ${total}</span><span class="stat-chip">Active ${active}</span>
+    <span class="stat-chip">Confirmed ${confirmed}</span><span class="stat-chip">Withdrawn ${withdrawn}</span>
+    <span class="stat-chip">Muted ${muted}</span></div>` +
     (total ? '' : '<div class="card"><p>No incidents in this watch.</p></div>') +
     run.incidents.map(i => {
       const al = run.alerts.filter(a => a.incident === i.id), acts = run.actions.filter(a => a.incident === i.id);
-      const vBadge = i.verdict === 'confirmed' ? '<span class="v-badge ok">Confirmed by operator</span>'
-        : i.verdict === 'false_alarm' ? '<span class="v-badge muted">Dismissed (non-critical)</span>'
-        : i.verdict === 'false_alarm_kept_active' ? '<span class="v-badge floor">Safety floor: kept active</span>' : '';
-      return `<article class="inc ${i.verdict === 'false_alarm' ? 'muted' : ''}">
+      const vBadge = i.verdict === 'confirmed' ? '<span class="v-badge ok">Confirmed</span>'
+        : i.verdict === 'false_alarm' ? '<span class="v-badge muted">Dismissed</span>'
+        : i.verdict === 'false_alarm_kept_active' ? '<span class="v-badge floor">Safety Floor Active</span>' : '';
+      return `<article class="inc sev-${esc(i.severity)} ${i.verdict === 'false_alarm' ? 'muted' : ''}">
         <div><div class="when">${hm(i.first)}</div><span class="sev ${i.withdrawn ? 'off' : i.severity}">${i.withdrawn ? 'Withdrawn' : cap(i.severity)}</span><br>${vBadge}</div>
         <div><h3>${esc(i.title)}</h3>
           <ul>${al.map(a => `<li><b>${esc(a.says)}</b> (rule <code>${esc(a.rule)}</code>). ${a.why.slice(1).map(w => esc(cap(w))).join('. ')}${a.why.length > 1 ? '.' : ''} ${a.withdrawn ? `<b>Withdrawn ${esc(a.withdrawn)}.</b>` : ''}<br>Evidence: ${a.frames.map(ref).join(' ')}</li>`).join('')}</ul>
@@ -201,7 +229,7 @@ async function openFrame(id) {
   stop(); pos = Math.max(0, run.steps.findIndex(s => s.id === id)); tab('watch'); draw(); scrollTo(0, 0);
 }
 
-/* ---- results & system ---- */
+/* ---- benchmarks & system ---- */
 async function drawResults() {
   let d; try { d = await api('results'); } catch (e) { return fail(e); }
   const both = Object.keys(d.dev).find(k => k.startsWith('Both')) || 'Both (Gapwatch)', A = d.dev['Fixed loop'], B = d.dev[both];
@@ -222,7 +250,7 @@ async function drawResults() {
 async function drawHow() {
   const h = await api('health').catch(() => null), cond = w => Object.entries(w).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${Array.isArray(v) ? v.join(' or ') : v === true ? 'yes' : v}`).join('; ');
   const cards = h?.llm?.by_provider ? Object.entries(h.llm.by_provider).map(([name, info]) => `<div class="card">
-    <div class="card-head"><h3>${cap(name)}</h3><span class="pill ${info.resting ? 'off' : 'on'}">${info.resting ? 'Cooling down' : 'Ready'}</span></div>
+    <div class="card-head"><h3>${cap(name)}</h3><span class="pill ${info.resting ? 'off' : 'on'}"><span class="dot"></span>${info.resting ? 'Cooling down' : 'Ready'}</span></div>
     <p class="note">Model: <code>${esc(info.model)}</code></p>
     <p class="note">Calls: ${info.calls} (${info.errors} errors) · Avg: ${info.avg_ms ?? '—'} ms · Tokens: ${info.tokens} · Est: $${info.dollars}</p>
   </div>`).join('') : '';
@@ -236,8 +264,8 @@ async function drawHow() {
     <div class="card" style="margin-top:16px"><h2>Per-Look Decision Loop</h2><ol class="steps">
       <li><b>Localize.</b> Map GPS coordinates to a site zone.</li>
       <li><b>Parse.</b> Run fast offline parsing first; call Gemini/Groq only on unfamiliar phrasing.</li>
-      <li><b>Track.</b> Match entities across frames and record exact coverage gaps.</li>
-      <li><b>Judge.</b> Deterministic TOML rules raise alerts — LLMs never decide alert severity.</li>
+      <li><b>Track.</b> Match entities across frames, count actual visits, and record exact coverage gaps.</li>
+      <li><b>Judge.</b> Deterministic TOML rules raise alerts with recommended operator advice — LLMs never decide alert severity.</li>
       <li><b>Verify.</b> High-altitude night sightings trigger a close-up/thermal second look before alarming.</li>
       <li><b>Dispatch.</b> Score next patrol stop, follow-up check, and battery return per flight minute.</li>
     </ol></div>
@@ -299,13 +327,13 @@ $('#f-find').oninput = drawFrames; $('#f-find').onsubmit = e => e.preventDefault
     const pill = $('#llm-pill');
     if (site.llm) {
       pill.className = 'pill on';
-      pill.textContent = 'AI Online · ' + (site.llm_providers || []).join(' / ');
+      pill.innerHTML = `<span class="dot"></span>AI Online · ${(site.llm_providers || []).join(' / ')}`;
     } else {
       pill.className = 'pill off';
-      pill.textContent = 'Offline Mode';
+      pill.innerHTML = '<span class="dot"></span>Offline Mode';
     }
     const fts = await api('search?q=gate').catch(() => null);
-    if (fts?.fts) { $('#fts-badge').className = 'pill on'; $('#fts-badge').textContent = 'SQLite FTS5'; }
+    if (fts?.fts) { $('#fts-badge').className = 'pill on'; $('#fts-badge').innerHTML = '<span class="dot"></span>SQLite FTS5'; }
     $('#pick').innerHTML = site.watches.map(w => `<option value="${w.id}">${esc(w.title)}</option>`).join('');
     $('#pick').value = session.watch;
     const zs = Object.entries(site.zones).map(([k, z]) => `<option value="${k}">${z.label}</option>`).join('');
